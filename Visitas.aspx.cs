@@ -1,0 +1,355 @@
+﻿using System;
+using System.Web;
+using System.Web.UI;
+using System.Data.SqlClient;
+using System.Data;
+using System.Web.UI.WebControls;
+using ClosedXML.Excel;
+using System.IO;
+using System.Linq;
+using DocumentFormat.OpenXml.VariantTypes;
+using System.Diagnostics;
+namespace ENCUESTAS
+{
+    public partial class _Visitas : System.Web.UI.Page
+    {
+        string strConnection = System.Web.Configuration.WebConfigurationManager.ConnectionStrings["ENCConn"].ConnectionString;
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                HeaderTable.Visible = false;
+                cboZona.Items.Insert(0, new ListItem(""));
+
+                using (SqlConnection connection = new SqlConnection(strConnection))
+                {
+                    using (SqlCommand cmd = new SqlCommand("GET_ZONES_ENCUESTAS", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        try
+                        {
+                            connection.Open();
+                            using (SqlDataReader reader = cmd.ExecuteReader())
+                            {
+                                if (reader.HasRows)
+                                {
+                                    while (reader.Read())
+                                    {
+                                        cboZona.Items.Add(reader["ZONA"].ToString());
+                                    }
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine(ex);
+                        }
+                    }
+                }
+                txtRangoEnKm.Attributes["step"] = "any";
+                rbOpcionSi.Attributes["value"] = "1";
+                rbOpcionNo.Attributes["value"] = "2";
+            }
+            else
+            {
+                TbSearchTextBox.Text = hfLastSearch.Value;
+            }
+        }
+        protected void cboZona_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            cboStore.Items.Clear();
+            cboPlaza.Items.Clear();
+            cboRegion.Items.Clear();
+
+            cboRegion.Items.Insert(0, new ListItem(""));
+
+            using (SqlConnection connection = new SqlConnection(strConnection))
+            {
+                using (SqlCommand cmd = new SqlCommand($"GET_REGION_ENCUESTAS", connection))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Zona", cboZona.Text);
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                            {
+                                while (reader.Read())
+                                {
+                                    cboRegion.Items.Add(reader["AREA_NAME"].ToString());
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex);
+                    }
+                }
+            }
+            notifyPanelUpdate(UpdDp, "PanelFiltros");
+        }
+        protected void cboRegion_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            cboPlaza.Items.Clear();
+            cboStore.Items.Clear();
+            cboPlaza.Items.Insert(0, new ListItem(""));
+
+            using (SqlConnection connection = new SqlConnection(strConnection))
+            {
+                using (SqlCommand cmd = new SqlCommand($"GET_PLAZA_ENCUESTAS", connection))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@zona", cboZona.Text);
+                    cmd.Parameters.AddWithValue("@region", cboRegion.Text);
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                            {
+                                while (reader.Read())
+                                {
+                                    cboPlaza.Items.Add(reader["REGION_NAME"].ToString());
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex);
+                    }
+                }
+            }
+            notifyPanelUpdate(UpdDp, "PanelFiltros");
+        }
+        protected void cboPlaza_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            cboStore.Items.Clear();
+            cboStore.Items.Insert(0, new ListItem(""));
+
+            using (SqlConnection connection = new SqlConnection(strConnection))
+            {
+                using (SqlCommand cmd = new SqlCommand($"GET_TIENDA_ENCUESTAS", connection))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Plaza", cboPlaza.Text);
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                            {
+                                while (reader.Read())
+                                {
+                                    cboStore.Items.Add(reader["STORE_NAME"].ToString());
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex);
+                    }
+                }
+            }
+            notifyPanelUpdate(UpdDp, "PanelFiltros");
+        }
+        protected private void notifyPanelUpdate(UpdatePanel panel, string panelName)
+        {
+            ScriptManager scriptManager = ScriptManager.GetCurrent(Page);
+            if (scriptManager != null)
+            {
+                scriptManager.RegisterDataItem(panel, panelName);
+            }
+        }
+        protected void findNearbyStores_Click(object sender, EventArgs e)
+        {
+            string seleccion = "";
+
+            if (rbOpcionSi.Checked)
+                seleccion = rbOpcionSi.Attributes["value"];
+            else if (rbOpcionNo.Checked)
+                seleccion = rbOpcionNo.Attributes["value"];
+
+            LimpiarFiltros.Visible = true;
+            using (SqlConnection connection = new SqlConnection(strConnection))
+            {
+                using (SqlCommand command = new SqlCommand("SP_GET_VISITA_TIENDAS_CERCANAS", connection))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@CantTiendas", txtCantidadTiendas.Text);
+                    command.Parameters.AddWithValue("@RangoKm", txtRangoEnKm.Text);
+                    command.Parameters.AddWithValue("@StoreName", cboStore.Text);
+                    command.Parameters.AddWithValue("@MostrarTodasLasPlazas", seleccion);
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataAdapter da = new SqlDataAdapter(command))
+                        {
+                            DataSet ds = new DataSet();
+                            da.Fill(ds);
+
+                            ViewState["TiendasCercanasGridData"] = ds.Tables[0];
+                            gvTiendas.DataSource = ds.Tables[0];
+                            gvTiendas.DataBind();
+
+                            
+                            if (gvTiendas.HeaderRow != null)
+                            {
+                                for (int i = 0; i < gvTiendas.HeaderRow.Cells.Count; i++)
+                                {
+                                    gvTiendas.HeaderRow.Cells[i].CssClass = "sortable";
+                                }
+                            }
+                            var ZeroOrOne = gvTiendas.Rows.Count > 0 ? 1 : 0;
+                            lblTotalRegistros.Text = $"Mostrando {ZeroOrOne} a {gvTiendas.Rows.Count} de {gvTiendas.Rows.Count} registros";
+                        }
+                        HeaderTable.Visible = true;
+                        TbSearchTextBox.Text = String.Empty;
+                    }
+                    catch (SqlException sqle)
+                    {
+                        Debug.WriteLine(sqle.Message);
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
+                }
+            }
+        }
+        protected void gvTiendas_Sorting(object sender, GridViewSortEventArgs e)
+        {
+            DataTable dt = ViewState["TiendasCercanasGridData"] as DataTable;
+            if (dt != null)
+            {
+                DataView dv = new DataView(dt);
+                string sortDirection = getSortDirection(e.SortExpression);
+                dv.Sort = e.SortExpression + " " + sortDirection;
+                gvTiendas.DataSource = dv;
+                gvTiendas.DataBind();
+                notifyPanelUpdate(updGrid, "PanelTabla");
+            }
+            else
+            {
+                findNearbyStores_Click(null, null);
+            }
+        }
+        private string getSortDirection(string column)
+        {
+            string sortDirection = "ASC";
+            string previousColumn = ViewState["SortExpression"] as string;
+
+            if (previousColumn != null && previousColumn == column)
+            {
+                string lastDirection = ViewState["SortDirection"] as string;
+                if (lastDirection != null && lastDirection == "ASC")
+                    sortDirection = "DESC";
+            }
+
+            ViewState["SortDirection"] = sortDirection;
+            ViewState["SortExpression"] = column;
+
+            return sortDirection;
+        }
+        protected void gvTiendas_RowCreated(object sender, GridViewRowEventArgs e)
+        {   
+            if (e.Row.RowType == DataControlRowType.Header)
+            {
+                string sortExpression = ViewState["SortExpression"] as string;
+                string sortDirection = ViewState["SortDirection"] as string;
+                string activeClass = sortDirection == "ASC" ? "sortasc" : "sortdesc";
+
+                for (int i = 0; i < gvTiendas.Columns.Count; i++)
+                {
+                    DataControlField column = gvTiendas.Columns[i];
+                    string baseClass = "sortable";
+
+                    e.Row.Cells[i].Attributes["class"] = 
+                        column.SortExpression == sortExpression 
+                        ? baseClass + " " + activeClass 
+                        : baseClass;
+                }
+            }
+        }
+        protected void exportToImage_Click(object sender, EventArgs e)
+        {
+            string base64 = Request.Form[hfImageData.UniqueID].Split(',')[1];
+            byte[] bytes = Convert.FromBase64String(base64);
+            Response.Clear();
+            Response.ContentType = "image/jpg";
+            Response.AddHeader("Content-Disposition", "attachment; filename=image.jpg");
+            Response.Buffer = true;
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.BinaryWrite(bytes);
+            Response.End();
+        }
+        protected void exportToXlsx_Click(object sender, EventArgs e)
+        {
+            string csv = hfVisibleIds.Value;
+            DataTable dt = gridViewToDataTable(gvTiendas);
+            if (!string.IsNullOrEmpty(csv))
+            {
+                var ids = csv.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (dt != null)
+                {
+                    dt = dt.AsEnumerable().Where(r => ids.Contains(r["CRTIENDA"].ToString())).CopyToDataTable();
+                }
+            }
+            generateXlsx(dt);
+        }
+        protected DataTable gridViewToDataTable(GridView gv)
+        {
+            DataTable dt = new DataTable();
+
+            for (int i = 0; i < gv.Columns.Count; i++)
+            {
+                dt.Columns.Add(gv.Columns[i].HeaderText);
+            }
+
+            foreach (GridViewRow row in gv.Rows)
+            {
+                DataRow dr = dt.NewRow();
+                for (int i = 0; i < row.Cells.Count; i++)
+                {
+                    var rawText = row.Cells[i].Text;
+                    var decodedText = HttpUtility.HtmlDecode(rawText).Trim();
+                    dr[i] = !string.IsNullOrWhiteSpace(decodedText) ? decodedText : "";
+                }
+                dt.Rows.Add(dr);
+            }
+
+            return dt;
+        }
+        protected void generateXlsx(DataTable dt)
+        {
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                wb.Worksheets.Add(dt, "Datos");
+
+                using (MemoryStream stream = new MemoryStream())
+                {
+                    wb.SaveAs(stream);
+                    byte[] content = stream.ToArray();
+
+                    Response.Clear();
+                    Response.ContentEncoding = System.Text.Encoding.UTF8;
+                    Response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+                    Response.AddHeader("content-disposition", "attachment;filename=Exportado.xlsx");
+                    Response.BinaryWrite(content);
+                    Response.End();
+                }
+            }
+        }
+
+        protected void LimpiarFiltros_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("Visitas.aspx");
+        }
+    }
+}

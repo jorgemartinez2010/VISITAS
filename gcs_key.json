@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "plataforma-integral-conecta",
+  "private_key_id": "9c4251217deb34fe21eaa4fbd98951340f0af1fa",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCXA6Axy7tggKxX\nziOpghx1oOzxlE6gnHNfeMjkcPAQcukX2nuaXfLzSaz3cNx9ziAfNE1NYCCr0M54\nQUtEsxPZpELpqkE6jvelwp3hJLuo8+wLEamcJJ1pIXOrgX/YJ6XmIPaYZSUgnSJx\n6y6BeA03Bqy8afvp5ByWeICu+fv8aY79eCYSvqKi8bVPntVsXnhJ+LOIIr8LOBaV\n1eOqHUpLokqvluPQFHINTSaEuO6hdctaxvXeMF1tA9plKvB5QBxDkpcDyDYCKq09\naxgDXqHW4ieulebpCIpofk7Ebf2jfocTUthDGBLIbl4Mz4ORG/Bb8O6aqEejDKPm\nswhG7bpdAgMBAAECggEABdZ8i2BCWp0uzGgqJcPjYMK7Vi1zCq9xoFe1gGtDRIeE\nrkjibVnDahdHiftBctWUlVA6ysp0COBWEv0HMV0w38GDWrAbvG1Jco1+9/SpEoN3\ndQgWQ/SAZ0+FPrSPYiZKOga9Ma/7SvL4IWpDjnq7HAz0gYYhWG3akxCOfPUqAhxt\nUbIsWO7BxNARoAoQF5FhXUkoUmAH0iQ87wetDqjc7bjJdvTd0TO8PkDyAcTFOJH6\nBW7PE1hHFp909hwtHqkbVLQeUQGMm0dYSGvb37cqeGP7kGOpydZy7491Bt8On5N4\nQlX9U3quCXCNmu5XoH/p9g302+ovYO2H/Bjb8YtKawKBgQDQkVWTjxR2+liw/aeY\n2oUv4HbPUcVUannIRvE/Rod0u4PESi1PZ4Pk0s27PT0it0r63nYEnLhcqG7Hn4qr\nabBdFFIn+q51ehSixHLo+YqSvcJbqOMA0j/a8ap6aCSfUtSzbM/Ano+tZ+IUUfnL\nBZF9d4F06ux59nuM2MdUhIkL7wKBgQC5W5B0mBDDK4TqPUhp7RiYUp5GRjGK8fp4\nno6KyltrtW8XHrKB3A4OarpnURr+26WtVKw8keqLnXkTOEyhiMs2lu4USJ8fE9Zt\nHfaWc5GnKqkSkLcTAPwKJukxI1a0/8REVhrY2IU2IEYOd8vQAPO+H87sCHKQ4i5G\nolKQGZKCcwKBgAl9c21hZ0b6oSp8gDG+T60cA4vvZpEuvxfT0opUhTlUhuxZi7I/\nPYsd5GqOoMeBm5HKqYgQMXtV1qSSp9ag2nuBvzM+fs2tnl7BnZDoOdvvcnaFOr8A\n0hL+SAmFz5TIShFX9CQJkvQK9AiEql8Ig9Q3qdZOEjCCfKCuBHPeC/ZVAoGAcddt\n2l5G9Ue2Q5NN9VjcYTlk4i5cYUULG6fuTgnIqldtmlqNMjqwG2SrhacHmH3YvKMj\ngbPwxLz7zrUmQ5Pbk3SRVr3flNu/N5dOissCKxSFcNSWzEIviiCp2jclGtd3eK0V\nohchgcPCo0IqWF8tVJj+onLxwlBYMaOiZ8R8+kcCgYEAtgVB1csRBBE9vaKosyqP\nSJE0gUiU1deljquJmGJ16kFi0H+9r8+lL6l4l/gRM3dAsiQoYK8MAhBJ8WhTgUVS\nAAMOXYKUD7TUxbL/7o8chiczq2bIG000CtXuBu2jU3ecbjtO70xIDknw+nKNXM3+\nTE6/dqTymvCJ6+n1LKkIPA4=\n-----END PRIVATE KEY-----\n",
+  "client_email": "pic-photos@plataforma-integral-conecta.iam.gserviceaccount.com",
+  "client_id": "117761236719620157002",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/pic-photos%40plataforma-integral-conecta.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -1,0 +1,81 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="errorsesion.aspx.cs" Inherits="ENCUESTAS.errorsesion" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es-MX">
+<head runat="server">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PIC - Login</title>
+    <link rel="shortcut icon" href="img/conecta_logo_corto.png"/>
+    <meta name="Development" content="AchtoSoftware"/>
+    <link href="css/bootstrap.min.css" rel="stylesheet"/>   
+    
+    <!--font-start-->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet"/>
+    <!--font-end-->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <script type="text/javascript" src="js/script.js"></script>
+
+    <script type="text/javascript">
+        function ShowPopup() {
+            var myModal = new bootstrap.Modal(document.getElementById('MyPopup'), { keyboard: false });
+            myModal.show();
+        }
+    </script> 
+</head>
+
+<body class="bg-conecta">
+        <div class="container">
+            <!-- Modal Popup -->
+            <div id="MyPopup" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title">Plataforma analíticos Conecta</h6>
+                            <button type="button" class="close" data-bs-dismiss="modal">
+                                &times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <asp:Label ID="lblMensaje" runat="server" class="text-muted" ForeColor="Black" />
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                                Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Popup -->
+
+            <!-- Outer Row -->
+            <form id="loginForm" runat="server">
+                <div class="row justify-content-center">
+                    <div class="col-xl-5 col-lg-5 col-md-6">
+                        <div class="card o-hidden border-0 shadow-lg mt-5 mb-3">
+                            <div class="card-body p-0">
+                                <!-- Nested Row within Card Body -->
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="p-5">
+                                            <div class="text-center">
+                                                <img class="mb-4" src="img/conecta_logo2.png" alt="Conecta Logo" width="200"/>
+                                                <h1 class="h4 text-dark mb-4">No se ha iniciado sesión</h1>
+                                            </div>                                        
+                                            <asp:Button ID="cmdAceptar" runat="server" class="btn btn-primary btn-user btn-block" type="submit" Text="Iniciar sesion" OnClick="cmdAceptar_Click" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+</body>
+</html>
