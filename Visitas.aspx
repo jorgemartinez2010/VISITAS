@@ -195,10 +195,10 @@
                                 <asp:Label ID="lblCantidadTiendas" runat="server" Text="Número de tiendas a mostrar*" ForeColor="Black" Font-Bold="true" Font-Size="Small"></asp:Label>
                                 <asp:TextBox ID="txtCantidadTiendas" TextMode="Number" class="form-control flex-grow-1" placeholder="Tiendas" runat="server" Font-Size="Small" required></asp:TextBox>
                             </div>
-                            <div class="p-1 col-auto">
+                            <div class="p-1 col-auto mt-1">
                                 <asp:Label ID="Label1" runat="server" Text="Mostrar otras plazas:" ForeColor="Black" Font-Bold="true" Font-Size="Small"></asp:Label>
-                                <asp:RadioButton ID="rbOpcionSi" runat="server" Checked="true" GroupName="Opciones" Text="Si" />
-                                <asp:RadioButton ID="rbOpcionNo" runat="server" GroupName="Opciones" Text="No" />
+                                <asp:RadioButton ID="rbOpcionSi" runat="server" Checked="true" GroupName="Opciones" Text="Si" CssClass="p-1" ForeColor="Black" Font-Size="Medium" />
+                                <asp:RadioButton ID="rbOpcionNo" runat="server" GroupName="Opciones" Text="No" CssClass="p-1" ForeColor="Black" Font-Size="Medium" />
                             </div>
                         </div>
                         <div class="row mt-3 mb-3" style="padding-left: 0.5rem">
