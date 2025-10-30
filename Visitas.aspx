@@ -70,21 +70,21 @@
             padding-right: 1.5em;
         }
 
-        th.sortable > a::after {
-            content: "▲\A▼";
-            position: absolute;
-            right: 0;
-            top: 50%;   
-            transform: translateY(-50%);
-            font-size: 0.7em;
-            color: #ccc;
-            width: 1.5em;
-            text-align: center;
-            flex-wrap:wrap;
-            pointer-events: none;
-            white-space: pre;
-            line-height: 0.9;
-        }
+            th.sortable > a::after {
+                content: "▲\A▼";
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 0.7em;
+                color: #ccc;
+                width: 1.5em;
+                text-align: center;
+                flex-wrap: wrap;
+                pointer-events: none;
+                white-space: pre;
+                line-height: 0.9;
+            }
 
         th.sortasc > a::after {
             content: "▲";
@@ -123,24 +123,24 @@
             font-size: 0.875em;
         }
 
-        .trysort{
-            display:grid;
+        .trysort {
+            display: grid;
             grid-template-columns: 90% 10%;
             grid-template-rows: 100% 100%;
         }
 
-        .span-rows{
+        .span-rows {
             grid-row: 1 / span 2;
         }
 
-        .up-row{
+        .up-row {
             content: "▲";
             color: #ccc;
             grid-column: 2;
             grid-row: 1;
         }
 
-        .down-row{
+        .down-row {
             content: "▲";
             color: #ccc;
             grid-column: 2;
@@ -148,19 +148,80 @@
         }
     </style>
 
+    <script>
+        function ShowModalPerfil() {
+            var myModal = new bootstrap.Modal(document.getElementById('MiModalPerfil'), { keyboard: false });
+            myModal.show();
+        }
+    </script>
 </head>
 <body style="background-color: #f4f4f4">
     <div style="width: 100%; overflow: auto;">
-        <div id="header" class="ml-mr-Header">
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="https://exoconecta.com.mx">
-                <img src="img/conecta_logo2.png" style="width: 160px;" />
-            </a>
-            <label class="lbl-Header mt-3">
-                Herramienta de visitas con propósito a tiendas aleatoria
-            </label>
-        </div>
-        <section class="m-3">
-            <form id="formVisitas" runat="server">
+        <form id="formVisitas" runat="server">
+            <div id="lateralNav" class="wrapper d-flex align-items-stretch zIndexLateral">
+                <div class="w-100">
+                    <nav class="navbar superiorNav navbar-expand-lg navbar-light bg-conecta" style="max-height:66px;">
+                        <%--<div class="container-fluid my-a">
+                            <div class="d-flex justify-content-between w-100">
+                                <button class="btn rounded-circle me-3" style="background-color: transparent;" id="sidebarCollapse" type="button" onclick="onClickMenu()">
+                                    <i class="fa fa-bars" style="color: rgba(255,255,255,.8);"></i>
+                                </button>
+
+                                <ul class="navbar-nav ml-auto">
+                                    <li class="nav-item dropdown ml-auto">
+                                        <a class="nav-link text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <asp:Label ID="Label2" class="mr-2 d-none d-lg-inline text-gray-300 small" runat="server">Usuario </asp:Label>
+                                            <img src="img/undraw_profile.svg" class="img-profile rounded-circle" />
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdown" style="position: absolute; inset: 0px auto auto 0px; margin: 0px; transform: translate(-50px, 55px);">
+                                            <li>
+                                                <asp:LinkButton ID="LinkButton1" class="dropdown-item" runat="server" OnClick="LinkPerfil_Click"><i class="bi bi-person-circle"></i><small> Perfil</small></asp:LinkButton></li>
+                                            <li>
+                                                <hr class="dropdown-divider" />
+                                            </li>
+                                            <li>
+                                                <asp:LinkButton ID="LinkButton2" class="dropdown-item" runat="server" OnClick="LinkCerrarSesion_Click"><i class="bi bi-power"></i><small> Cerrar Sesión</small></asp:LinkButton></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>--%>
+                        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                            <a href="https://exoconecta.com.mx">
+                                <img src="img/logo_conecta_amarillo_blanco.png" style="width: 160px;" />
+                            </a>
+                            <div>
+                                <div class="d-flex justify-content-between w-100">
+                                    <ul class="navbar-nav ml-auto">
+                                        <li class="nav-item dropdown ml-auto">
+                                            <a class="nav-link text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <asp:Label ID="lblUsuario" class="mr-2 d-none d-lg-inline text-gray-300 small" runat="server">Usuario </asp:Label>
+                                                <img src="img/undraw_profile.svg" class="img-profile rounded-circle" />
+                                            </a>
+                                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdown" style="position: absolute; inset: 0px auto auto 0px; margin: 0px; transform: translate(-50px, 55px);">
+                                                <li>
+                                                    <asp:LinkButton ID="LinkPerfil" class="dropdown-item" runat="server" OnClick="LinkPerfil_Click"><i class="bi bi-person-circle"></i><small> Perfil</small></asp:LinkButton></li>
+                                                <li>
+                                                    <hr class="dropdown-divider" />
+                                                </li>
+                                                <li>
+                                                    <asp:LinkButton ID="LinkCerrar" class="dropdown-item" runat="server" OnClick="LinkCerrarSesion_Click"><i class="bi bi-power"></i><small> Cerrar Sesión</small></asp:LinkButton></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <div id="header" class="ml-mr-Header">
+                <h3 class="col-12 p-1 mt-2">
+                    Herramienta de visitas con propósito a tiendas aleatoria
+                </h3>
+            </div>
+            <section class="m-3">
+
                 <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePageMethods="true" />
                 <script src="js/visitas.js"></script>
                 <div class="container-fluid fila px-0">
@@ -203,19 +264,19 @@
                         </div>
                         <div class="row mt-3 mb-3" style="padding-left: 0.5rem">
                             <div class="col-auto">
-                                <asp:Button ID="BuscarTiendasCercanas" runat="server" UsUseSubmitBehavior="true" class="btn" Text="Seleccionar Tiendas Cercanas" OnClick="findNearbyStores_Click" Font-Size="Small" BackColor="#e45f4c" ForeColor="White" />
+                                <asp:Button ID="BuscarTiendasCercanas" runat="server" UsUseSubmitBehavior="true" class="btn" Text="Seleccionar Tiendas Cercanas" OnClick="findNearbyStores_Click" Font-Size="Small" BackColor="#2D3B48" ForeColor="White" />
                                 <asp:Button ID="LimpiarFiltros" runat="server" UsUseSubmitBehavior="true" class="btn" Text="Limpiar filtros" Font-Size="Small" Visible="false" OnClick="LimpiarFiltros_Click" BackColor="#2D3B48" ForeColor="White" />
                             </div>
-                        </div>                        
+                        </div>
                     </div>
                     <div class="container-fluid columna gx-0" style="max-width: 100%;">
                         <div runat="server" id="HeaderTable">
                             <div class="row mt-3 mb-3" style="padding-left: 0.5rem">
                                 <div class="col-auto">
-                                    <asp:Button ID="SaveTableImage" UseSubmitBehavior="false" OnClick="exportToImage_Click" OnClientClick="return ConvertToImage(this)" runat="server" class="btn" Text="Guardar Imagen" Font-Size="Small" BackColor="#e45f4c" ForeColor="White" />
+                                    <asp:Button ID="SaveTableImage" UseSubmitBehavior="false" OnClick="exportToImage_Click" OnClientClick="return ConvertToImage(this)" runat="server" class="btn" Text="Guardar Imagen" Font-Size="Small" BackColor="#2D3B48" ForeColor="White" />
                                     <asp:HiddenField ID="hfVisibleIds" ClientIDMode="Static" runat="server" />
                                     <asp:HiddenField ID="hfLastSearch" ClientIDMode="Static" runat="server" />
-                                    <asp:Button ID="SaveTableXlsx" OnClick="exportToXlsx_Click" runat="server" class="btn" Text="Guardar Excel" Font-Size="Small" BackColor="#e45f4c" ForeColor="White" />
+                                    <asp:Button ID="SaveTableXlsx" OnClick="exportToXlsx_Click" runat="server" class="btn" Text="Guardar Excel" Font-Size="Small" BackColor="#2D3B48" ForeColor="White" />
                                 </div>
                             </div>
                             <div style="text-align: right;">
@@ -268,8 +329,56 @@
                     </div>
                     <asp:HiddenField ID="hfImageData" runat="server" />
                 </div>
-            </form>
-        </section>
+
+            </section>
+
+            <div id="MyPopup" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title">Plataforma analíticos Conecta</h6>
+                            <button type="button" class="close" data-bs-dismiss="modal">
+                                &times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <asp:Label ID="lblMensaje" runat="server" class="text-muted" ForeColor="Black" />
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                                Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="MiModalPerfil" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Plataforma Integral Conecta</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-xl-12 col-lg-12">
+                                    <asp:Label ID="lblNombre_Perfil" runat="server" Text="Nombre:" class="text-muted" Font-Size="Small"></asp:Label>
+                                    <asp:TextBox ID="txtNombre_Perfil" class="form-control flex-grow-1" runat="server" Font-Size="Small" ReadOnly="true"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xl-12 col-lg-12">
+                                    <asp:Label ID="lblNivel_Perfil" runat="server" Text="Nivel:" class="text-muted" Font-Size="Small"></asp:Label>
+                                    <asp:TextBox ID="txtNivel_Perfil" class="form-control flex-grow-1" runat="server" Font-Size="Small" ReadOnly="true"></asp:TextBox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
     </div>
 </body>
 </html>

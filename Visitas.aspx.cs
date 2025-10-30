@@ -18,6 +18,7 @@ namespace ENCUESTAS
         {
             if (!IsPostBack)
             {
+                InicioSesion();
                 HeaderTable.Visible = false;
                 cboZona.Items.Insert(0, new ListItem(""));
 
@@ -53,6 +54,64 @@ namespace ENCUESTAS
             else
             {
                 TbSearchTextBox.Text = hfLastSearch.Value;
+            }
+        }
+        protected void InicioSesion()
+        {
+            long lngid_Usuario = 0;
+            string strNivel = "";
+            string strUsuario = "";
+            string strConnection = System.Web.Configuration.WebConfigurationManager.ConnectionStrings["ENCConn"].ConnectionString;
+
+            try
+            {
+
+                if (Session["id_Usuario"] == null || Session["id_Usuario"].Equals(""))
+                {
+
+                    Response.Redirect("errorsesion.aspx", false);
+                }
+                else
+                {
+                    lngid_Usuario = long.Parse(Session["id_Usuario"].ToString());
+                    strNivel = Session["Nivel_Usuario"].ToString();
+                    strUsuario = Session["Nombre_Usuario"].ToString();
+
+                    if (Session["PD"].ToString().Equals("1"))
+                    {
+                        Session["PD"] = "";
+                        lblMensaje.Text = "Acceso denegado: No cuentas con los permisos necesarios para acceder a este módulo.";
+                        ClientScript.RegisterStartupScript(this.GetType(), "Popup", "ShowPopup();", true);
+                    }
+                    else
+                    {
+                        txtNombre_Perfil.Text = strUsuario;
+                        switch (strNivel.ToUpper())
+                        {
+                            case "SYSADMIN1":
+                                txtNivel_Perfil.Text = "ADMIN";
+                                break;
+                            case "SYSADMIN2":
+                                txtNivel_Perfil.Text = "STAFF";
+                                break;
+                            case "SYSADMIN3":
+                                txtNivel_Perfil.Text = "CAPITAN";
+                                break;
+                            case "CONSULTA1":
+                                txtNivel_Perfil.Text = "SUPERVISOR";
+                                break;
+                            case "CONSULTA2":
+                                txtNivel_Perfil.Text = "PERFIL LIBRE";
+                                break;
+                        }
+                    }
+                }
+
+                lblUsuario.Text = strUsuario;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
             }
         }
         protected void cboZona_SelectedIndexChanged(object sender, EventArgs e)
@@ -364,6 +423,18 @@ namespace ENCUESTAS
         protected void LimpiarFiltros_Click(object sender, EventArgs e)
         {
             Response.Redirect("Visitas.aspx");
+        }
+        protected void LinkPerfil_Click(object sender, EventArgs e)
+        {
+            ClientScript.RegisterStartupScript(this.GetType(), "Popup", "ShowModalPerfil();", true);
+        }
+        protected void LinkCerrarSesion_Click(object sender, EventArgs e)
+        {
+            Session["id_Usuario"] = "";
+            Session["Nombre_Usuario"] = "";
+            Session["Nivel_Usuario"] = "";
+
+            Response.Redirect("default.aspx", false);
         }
     }
 }

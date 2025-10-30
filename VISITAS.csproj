@@ -183,7 +183,8 @@
     <Content Include="css\style.css" />
     <Content Include="default.aspx" />
     <Content Include="errorsesion.aspx" />
-    <Content Include="img\conecta_logo2.png" />
+    <Content Include="img\logo_conecta_amarillo_blanco.png" />
+    <Content Include="img\undraw_profile.svg" />
     <Content Include="js\Chart.min.js" />
     <Content Include="js\jquery.min.js" />
     <Content Include="js\main.js" />
