@@ -13,7 +13,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="css/style.css" />
-
+    <link rel="shortcut icon" href="img/conecta_logo_corto.png"/>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script type="text/javascript" src="js/script.js"></script>
 
@@ -23,7 +23,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" integrity="sha512-nMNlpuaDPrqlEls3IX/Q56H36qvBASwb3ipuo3MxeWbsQB1881ox0cRv7UPTgBlriqoynt35KjEwgGUeUXIPnw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <style>
-
         .ml-mr-Header {
             margin-left: 1rem;
             margin-right: 1rem;
@@ -77,12 +76,12 @@
 
         th.sortasc > a::after {
             content: "▲";
-            color: black;
+            color: white;
         }
 
         th.sortdesc > a::after {
             content: "▼";
-            color: black;
+            color: white;
         }
 
         table {
@@ -149,7 +148,7 @@
         <form id="formVisitas" runat="server">
             <div id="lateralNav" class="wrapper d-flex align-items-stretch zIndexLateral">
                 <div class="w-100">
-                    <nav class="navbar superiorNav navbar-expand-lg navbar-light bg-conecta" style="max-height:66px;">
+                    <nav class="navbar superiorNav navbar-expand-lg navbar-light bg-conecta" style="max-height: 66px;">
                         <%--<div class="container-fluid my-a">
                             <div class="d-flex justify-content-between w-100">
                                 <button class="btn rounded-circle me-3" style="background-color: transparent;" id="sidebarCollapse" type="button" onclick="onClickMenu()">
@@ -205,8 +204,7 @@
                 </div>
             </div>
             <div id="header" class="ml-mr-Header">
-                <h3 class="col-12 p-1 mt-2">
-                    Herramienta de visitas con propósito a tiendas aleatoria
+                <h3 class="col-12 p-1 mt-2">Herramienta de visitas con propósito a tiendas aleatoria
                 </h3>
             </div>
             <section class="m-3">
@@ -273,45 +271,37 @@
                                 <asp:TextBox ID="TbSearchTextBox" ClientIDMode="Static" onkeyup="filtrarGridview(this, 'gvTiendas')" runat="server"></asp:TextBox>
                             </div>
                         </div>
-                        <div class="table-responsive">
-                            <asp:UpdatePanel runat="server" ID="updGrid" UpdateMode="Always" CssClass="panels">
-                                <ContentTemplate>
-                                    <asp:GridView ID="gvTiendas" runat="server"
-                                        ClientIDMode="Static"
-                                        CssClass="gx-0 sortable table table-hover mt-2 GridView table-responsive"
-                                        AutoGenerateColumns="false"
-                                        BackColor="White"
-                                        GridLines="Horizontal"
-                                        BorderStyle="None"
-                                        BorderWidth="0px"
-                                        CellPadding="3"
-                                        CellSpacing="5"
-                                        Font-Size="Small"
-                                        EmptyDataText="No se encontraron registros"
-                                        AllowSorting="true"
-                                        OnSorting="gvTiendas_Sorting"
-                                        OnRowCreated="gvTiendas_RowCreated">
-                                        <AlternatingRowStyle BackColor="Transparent" />
-                                        <Columns>
-                                            <asp:BoundField DataField="REGION_NAME" HeaderText="PLAZA" SortExpression="REGION_NAME" HtmlEncode="false"></asp:BoundField>
-                                            <asp:BoundField DataField="CRTIENDA" HeaderText="CRTIENDA" SortExpression="CRTIENDA" HtmlEncode="false"></asp:BoundField>
-                                            <asp:BoundField DataField="STORE_NAME" HeaderText="STORE_NAME" SortExpression="STORE_NAME" HtmlEncode="false"></asp:BoundField>
-                                            <asp:BoundField DataField="DISTANCIA" HeaderText="DISTANCIA" SortExpression="DISTANCIA" HtmlEncode="false"></asp:BoundField>
-                                            <asp:BoundField DataField="SEGMENTO" HeaderText="SEGMENTO" SortExpression="SEGMENTO" HtmlEncode="false"></asp:BoundField>
-                                            <asp:BoundField DataField="AT_RO" HeaderText="AT/RO" SortExpression="AT_RO" HtmlEncode="false"></asp:BoundField>
-                                            <asp:BoundField DataField="LIDER" HeaderText="LIDER" SortExpression="LIDER" HtmlEncode="false"></asp:BoundField>
-                                            <asp:BoundField DataField="CLASIF" HeaderText="CLASIF" SortExpression="CLASIF" HtmlEncode="false"></asp:BoundField>
-                                            <asp:BoundField DataField="DIRECCION" HeaderText="DIRECCION" SortExpression="DIRECCION" HtmlEncode="false"></asp:BoundField>
-                                        </Columns>
-                                        <EmptyDataRowStyle BackColor="#464646" ForeColor="White" />
-                                        <FooterStyle BackColor="#CCCCCC" ForeColor="Black" />
-                                        <HeaderStyle Width="100%" BackColor="#f4f4f4" ForeColor="Black" BorderColor="#999999" Font-Underline="false" />
-                                        <RowStyle BackColor="#f4f4f4" ForeColor="Black" />
-                                        <SelectedRowStyle BackColor="#6699FF" Font-Bold="False" ForeColor="White" />
-                                    </asp:GridView>
-                                </ContentTemplate>
-                            </asp:UpdatePanel>
-                        </div>
+                        <asp:UpdatePanel runat="server" ID="updGrid" UpdateMode="Always" CssClass="panels">
+                            <ContentTemplate>
+                                <asp:GridView ID="gvTiendas" runat="server"
+                                    ClientIDMode="Static"
+                                    AutoGenerateColumns="false"
+                                    Font-Size="Small"
+                                    EmptyDataText="No se encontraron registros"
+                                    ShowHeader="true"
+                                    CssClass="table table-hover table-sm align-middle table-responsive mt-3"
+                                    GridLines="None"
+                                    AllowSorting="true"
+                                    OnSorting="gvTiendas_Sorting"
+                                    OnRowCreated="gvTiendas_RowCreated">
+                                    <EmptyDataRowStyle BackColor="#464646" ForeColor="White" />
+                                    <AlternatingRowStyle BackColor="#EAEAEA" />
+                                    <HeaderStyle BackColor="#464646" ForeColor="White" CssClass="DataGridFixedHeader mi-grid" />
+                                    <RowStyle BackColor="#ffffff" ForeColor="Black" />
+                                    <Columns>
+                                        <asp:BoundField DataField="REGION_NAME" HeaderText="PLAZA" SortExpression="REGION_NAME" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="CRTIENDA" HeaderText="CRTIENDA" SortExpression="CRTIENDA" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="STORE_NAME" HeaderText="STORE_NAME" SortExpression="STORE_NAME" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="DISTANCIA" HeaderText="DISTANCIA" SortExpression="DISTANCIA" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="SEGMENTO" HeaderText="SEGMENTO" SortExpression="SEGMENTO" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="AT_RO" HeaderText="AT/RO" SortExpression="AT_RO" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="LIDER" HeaderText="LIDER" SortExpression="LIDER" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="CLASIF" HeaderText="CLASIF" SortExpression="CLASIF" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="DIRECCION" HeaderText="DIRECCION" SortExpression="DIRECCION" HtmlEncode="false"></asp:BoundField>
+                                    </Columns>
+                                </asp:GridView>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
                         <div class="mb-3 mt-2">
                             <asp:Label ID="lblTotalRegistros" runat="server" ClientIDMode="Static" ForeColor="Black" />
                         </div>
