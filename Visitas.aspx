@@ -23,17 +23,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" integrity="sha512-nMNlpuaDPrqlEls3IX/Q56H36qvBASwb3ipuo3MxeWbsQB1881ox0cRv7UPTgBlriqoynt35KjEwgGUeUXIPnw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <style>
-        .lbl-Header {
-            border: solid;
-            border-radius: 6px;
-            background-color: #e45f4c;
-            border-color: #e45f4c;
-            color: white;
-            width: 100%;
-            font-size: 28px;
-            font-weight: 750;
-            padding: 5px;
-        }
 
         .ml-mr-Header {
             margin-left: 1rem;
@@ -304,7 +293,7 @@
                                         OnRowCreated="gvTiendas_RowCreated">
                                         <AlternatingRowStyle BackColor="Transparent" />
                                         <Columns>
-                                            <asp:BoundField DataField="CRPLAZA" HeaderText="CRPLAZA" SortExpression="CRPLAZA" HtmlEncode="false"></asp:BoundField>
+                                            <asp:BoundField DataField="REGION_NAME" HeaderText="PLAZA" SortExpression="REGION_NAME" HtmlEncode="false"></asp:BoundField>
                                             <asp:BoundField DataField="CRTIENDA" HeaderText="CRTIENDA" SortExpression="CRTIENDA" HtmlEncode="false"></asp:BoundField>
                                             <asp:BoundField DataField="STORE_NAME" HeaderText="STORE_NAME" SortExpression="STORE_NAME" HtmlEncode="false"></asp:BoundField>
                                             <asp:BoundField DataField="DISTANCIA" HeaderText="DISTANCIA" SortExpression="DISTANCIA" HtmlEncode="false"></asp:BoundField>
