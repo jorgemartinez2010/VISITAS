@@ -413,9 +413,7 @@ namespace ENCUESTAS
                     Response.Clear();
                     Response.ContentEncoding = System.Text.Encoding.UTF8;
                     Response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-                    Response.AddHeader("content-disposition", $"attachment;filename=TIENDAS_CERCANAS_{DateTime.Now.ToString("yyyyMMdd")}_{DateTime.Now.ToString("HHmmss")}.csv");
-
-                    //Response.AddHeader("content-disposition", "attachment;filename=Exportado.xlsx");
+                    Response.AddHeader("content-disposition", $"attachment;filename=TIENDAS_CERCANAS_{DateTime.Now.ToString("yyyyMMdd")}_{DateTime.Now.ToString("HHmmss")}.xlsx");
                     Response.BinaryWrite(content);
                     Response.End();
                 }
