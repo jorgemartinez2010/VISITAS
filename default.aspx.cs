@@ -16,109 +16,6 @@ namespace ENCUESTAS
 {
     public partial class _default : System.Web.UI.Page
     {
-        public class UbicacionModel
-        {
-            public decimal Latitud { get; set; }
-            public decimal Longitud { get; set; }
-        }
-
-        static decimal dLatitud;
-        static decimal dLongitud;
-
-        public bool Envia_Correo(string Usuario, string Nombre, decimal Latitud, decimal Longitud)
-        {
-            string strConnection = System.Web.Configuration.WebConfigurationManager.ConnectionStrings["ENCConn"].ConnectionString;
-            string strSQL;
-            string strServer = "";
-            int lngPuerto = 0;
-            long lngAutenticacion = 0;
-            string strOrigen = "";
-            string strPassword = "";
-            string strUsuario = "";
-            string strTitle = "";
-            string strBody = "";
-            string strEMail = "";
-
-            SqlCommand cmd;
-            SqlDataReader dr;
-
-            try
-            {
-
-                using (SqlConnection SQLConn = new SqlConnection(strConnection))
-                {
-                    SQLConn.Open();
-
-                    //Obtiene las opciones del servidor de correos
-                    strSQL = "Select EMailServer, EMailPuerto, EMailOrigen, EMailAutenticacion, EMailUsuario, EMailPassword ";
-                    strSQL = strSQL + "From Opciones ";
-
-                    cmd = new SqlCommand(strSQL, SQLConn);
-                    cmd.CommandType = System.Data.CommandType.Text;
-                    dr = cmd.ExecuteReader();
-
-                    if (dr.HasRows)
-                    {
-                        while (dr.Read())
-                        {
-                            strServer = dr.GetString(0);
-                            lngPuerto = dr.GetInt32(1);
-                            strOrigen = dr.GetString(2);
-                            lngAutenticacion = dr.GetInt32(3);
-                            strUsuario = dr.GetString(4);
-                            strPassword = dr.GetString(5);
-                        }
-                    }
-                    dr.Close();
-                    strEMail = "carlosz@achto.mx";
-
-                    SQLConn.Close();
-                }
-
-                if (!strServer.Equals(""))
-                {
-                    if (!strEMail.Equals(""))
-                    {
-
-                        strTitle = "Usuario lejano. Usuario: " + Usuario + " ";
-                        strBody = "Se ha detectado un usuario lejano.\n";
-                        strBody = strBody + "Usuario: " + Usuario + "\n";
-                        strBody = strBody + "Nombre: " + Nombre + "\n";
-                        strBody = strBody + "Latitud: " + Latitud.ToString() + "\n";
-                        strBody = strBody + "Longitud: " + Longitud.ToString() + "\n\n";
-
-                        strBody = strBody + "Favor de darle seguimiento" + "\n" + "\n";
-
-                        var from = new MailboxAddress(name: "Soporte", address: strOrigen);
-                        var to = new MailboxAddress(name: "Usuario", address: strEMail);
-
-                        var msj = new MimeMessage();
-                        msj.From.Add(from);
-                        msj.To.Add(to);
-                        msj.Subject = strTitle;
-                        msj.Body = new TextPart("plain") { Text = strBody };
-
-                        var client = new MailKit.Net.Smtp.SmtpClient();
-
-                        client.Connect(host: strServer,
-                                       port: lngPuerto,
-                                       options: MailKit.Security.SecureSocketOptions.SslOnConnect);
-
-                        client.Authenticate(strUsuario, strPassword);
-                        client.Send(msj);
-                        client.Disconnect(true);
-                    }
-                }
-
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-                return false;
-            }
-        }
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -172,38 +69,6 @@ namespace ENCUESTAS
             Response.Redirect("https://exoconecta.com.mx", false);
         }
 
-        [WebMethod]
-        public static void SendData(List<UbicacionModel> data)
-        {
-            foreach (var punto in data)
-            {
-                dLatitud = punto.Latitud;
-                dLongitud = punto.Longitud;
-            }
-
-        }
-
-        public static double CalcularDistancia(double lat1, double lon1, double lat2, double lon2)
-        {
-            const double RadioTierra = 6371000; // Radio de la Tierra en metros
-
-            double dLat = GradosARadianes(lat2 - lat1);
-            double dLon = GradosARadianes(lon2 - lon1);
-
-            double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
-                       Math.Cos(GradosARadianes(lat1)) * Math.Cos(GradosARadianes(lat2)) *
-                       Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
-
-            double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
-
-            return RadioTierra * c; // Resultado en metros
-        }
-
-        private static double GradosARadianes(double grados)
-        {
-            return grados * (Math.PI / 180);
-        }
-
         protected void cmdAceptar_Click(object sender, EventArgs e)
         {
             string strConnection = System.Web.Configuration.WebConfigurationManager.ConnectionStrings["ENCConn"].ConnectionString;
@@ -216,11 +81,9 @@ namespace ENCUESTAS
             string strSQL = "";
             long lngid_usuario = 0;
             bool bFound = false;
-            string strEstatus = "";
             string strUsuario = "";
             long lngActivo = 0;
             int wReturn = 0;
-            bool bReturn = false;
 
             SqlConnection SQLConn;
             SqlCommand cmd;
@@ -232,9 +95,6 @@ namespace ENCUESTAS
                 {
                     strUserID = txtUsuario.Text.Trim();
                     strPassword = txtPasswd.Text.Trim();
-
-                    decimal dLatitud_Anterior = 0;
-                    decimal dLongitud_Anterior = 0;
 
                     SQLConn = new SqlConnection();
                     SQLConn.ConnectionString = strConnection;
@@ -263,12 +123,6 @@ namespace ENCUESTAS
                             strUsuario = dr.GetString(5);
 
                             strNivel = strNivel.ToUpper();
-
-                            if (dr.GetValue(6) != System.DBNull.Value)
-                            {
-                                dLatitud_Anterior = dr.GetDecimal(6);
-                                dLongitud_Anterior = dr.GetDecimal(7);
-                            }
                         }
                         if (lngActivo == 0)
                         {
@@ -296,28 +150,11 @@ namespace ENCUESTAS
                         SQLConn.ConnectionString = strConnection;
                         SQLConn.Open();
 
-                        //Actualiza la Fecha de Acceso al Sistema
-                        strSQL = "Update Usuario Set Fecha_Acceso = GetDate(), Latitud = " + dLatitud.ToString() + ", Longitud = " + dLongitud.ToString() + " ";
-                        strSQL = strSQL + "Where Usuario.Usuario = '" + strUserID + "' ";
-
                         cmd = new SqlCommand(strSQL, SQLConn);
                         cmd.CommandType = System.Data.CommandType.Text;
                         wReturn = cmd.ExecuteNonQuery();
 
                         SQLConn.Close();
-
-                        if (!strNivel.Equals("SYSADMIN1") && !strNivel.Equals("SOFTWARE") && !strNivel.Equals("SOPORTE"))
-                        {
-                            if (dLatitud_Anterior > 0)
-                            {
-                                double distancia = CalcularDistancia(Convert.ToDouble(dLatitud_Anterior), Convert.ToDouble(dLongitud_Anterior), Convert.ToDouble(dLatitud), Convert.ToDouble(dLongitud));
-
-                                if (Math.Abs(distancia) > 200)
-                                {
-                                    //bReturn = Envia_Correo(strUserID, strNombre, dLatitud, dLongitud);
-                                }
-                            }
-                        }
 
                         Session["id_Usuario"] = lngid_usuario.ToString();
                         Session["Nombre_Usuario"] = strNombre;
