@@ -251,6 +251,8 @@ namespace ENCUESTAS
                     command.Parameters.AddWithValue("@RangoKm", txtRangoEnKm.Text);
                     command.Parameters.AddWithValue("@StoreName", cboStore.Text);
                     command.Parameters.AddWithValue("@MostrarTodasLasPlazas", seleccion);
+                    command.Parameters.AddWithValue("@AreaName", cboRegion.Text);
+                    command.Parameters.AddWithValue("@RegionName", cboPlaza.Text);
                     try
                     {
                         connection.Open();
