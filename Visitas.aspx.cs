@@ -225,10 +225,18 @@ namespace ENCUESTAS
         /// <param name="panelName"></param>
         protected private void notifyPanelUpdate(UpdatePanel panel, string panelName)
         {
-            ScriptManager scriptManager = ScriptManager.GetCurrent(Page);
-            if (scriptManager != null)
+            try
             {
-                scriptManager.RegisterDataItem(panel, panelName);
+                ScriptManager scriptManager = ScriptManager.GetCurrent(Page);
+
+                if (scriptManager.IsInAsyncPostBack)
+                {
+                    scriptManager.RegisterDataItem(panel, panelName);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.WriteLine("Error en update panel: " + e.Message);
             }
         }
         protected void findNearbyStores_Click(object sender, EventArgs e)
@@ -265,7 +273,7 @@ namespace ENCUESTAS
                             gvTiendas.DataSource = ds.Tables[0];
                             gvTiendas.DataBind();
 
-                            
+
                             if (gvTiendas.HeaderRow != null)
                             {
                                 for (int i = 0; i < gvTiendas.HeaderRow.Cells.Count; i++)
@@ -325,7 +333,7 @@ namespace ENCUESTAS
             return sortDirection;
         }
         protected void gvTiendas_RowCreated(object sender, GridViewRowEventArgs e)
-        {   
+        {
             if (e.Row.RowType == DataControlRowType.Header)
             {
                 string sortExpression = ViewState["SortExpression"] as string;
@@ -337,9 +345,9 @@ namespace ENCUESTAS
                     DataControlField column = gvTiendas.Columns[i];
                     string baseClass = "sortable";
 
-                    e.Row.Cells[i].Attributes["class"] = 
-                        column.SortExpression == sortExpression 
-                        ? baseClass + " " + activeClass 
+                    e.Row.Cells[i].Attributes["class"] =
+                        column.SortExpression == sortExpression
+                        ? baseClass + " " + activeClass
                         : baseClass;
                 }
             }

@@ -13,7 +13,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="shortcut icon" href="img/conecta_logo_corto.png"/>
+    <link rel="shortcut icon" href="img/conecta_logo_corto.png" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script type="text/javascript" src="js/script.js"></script>
 
@@ -149,31 +149,6 @@
             <div id="lateralNav" class="wrapper d-flex align-items-stretch zIndexLateral">
                 <div class="w-100">
                     <nav class="navbar superiorNav navbar-expand-lg navbar-light bg-conecta" style="max-height: 66px;">
-                        <%--<div class="container-fluid my-a">
-                            <div class="d-flex justify-content-between w-100">
-                                <button class="btn rounded-circle me-3" style="background-color: transparent;" id="sidebarCollapse" type="button" onclick="onClickMenu()">
-                                    <i class="fa fa-bars" style="color: rgba(255,255,255,.8);"></i>
-                                </button>
-
-                                <ul class="navbar-nav ml-auto">
-                                    <li class="nav-item dropdown ml-auto">
-                                        <a class="nav-link text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                            <asp:Label ID="Label2" class="mr-2 d-none d-lg-inline text-gray-300 small" runat="server">Usuario </asp:Label>
-                                            <img src="img/undraw_profile.svg" class="img-profile rounded-circle" />
-                                        </a>
-                                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdown" style="position: absolute; inset: 0px auto auto 0px; margin: 0px; transform: translate(-50px, 55px);">
-                                            <li>
-                                                <asp:LinkButton ID="LinkButton1" class="dropdown-item" runat="server" OnClick="LinkPerfil_Click"><i class="bi bi-person-circle"></i><small> Perfil</small></asp:LinkButton></li>
-                                            <li>
-                                                <hr class="dropdown-divider" />
-                                            </li>
-                                            <li>
-                                                <asp:LinkButton ID="LinkButton2" class="dropdown-item" runat="server" OnClick="LinkCerrarSesion_Click"><i class="bi bi-power"></i><small> Cerrar Sesión</small></asp:LinkButton></li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>--%>
                         <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                             <a href="https://exoconecta.com.mx">
                                 <img src="img/logo_conecta_amarillo_blanco.png" style="width: 160px;" />
@@ -218,21 +193,45 @@
                                 <ContentTemplate>
                                     <div class="p-1 col-auto">
                                         <asp:Label ID="lblZona" runat="server" Text="Selecciona Zona*" ForeColor="Black" Font-Bold="true" Font-Size="Small"></asp:Label>
-                                        <asp:DropDownList ID="cboZona" ClientIDMode="Static" class="form-select" CssClass="select2" placeholder="Zona" runat="server" Style="width: 100%; position: relative" Font-Size="Small" OnSelectedIndexChanged="cboZona_SelectedIndexChanged" AutoPostBack="True" required></asp:DropDownList>
+                                        <asp:DropDownList ID="cboZona" ClientIDMode="Static" CssClass="form-select select2"
+                                            placeholder="Zona" runat="server" Style="width: 100%; position: relative"
+                                            Font-Size="Small" OnSelectedIndexChanged="cboZona_SelectedIndexChanged"
+                                            AutoPostBack="True" required>
+                                        </asp:DropDownList>
                                     </div>
+
                                     <div class="p-1 col-auto">
                                         <asp:Label ID="lblRegion" runat="server" Text="Selecciona Región*" ForeColor="Black" Font-Bold="true" Font-Size="Small"></asp:Label>
-                                        <asp:DropDownList ID="cboRegion" DataValueField="cboDataRegion" class="form-select" CssClass="select2" placeholder="Región" runat="server" Style="width: 100%; position: relative" Font-Size="Small" OnSelectedIndexChanged="cboRegion_SelectedIndexChanged" AutoPostBack="True" required></asp:DropDownList>
+                                        <asp:DropDownList ID="cboRegion" CssClass="form-select select2"
+                                            placeholder="Región" runat="server" Style="width: 100%; position: relative"
+                                            Font-Size="Small" OnSelectedIndexChanged="cboRegion_SelectedIndexChanged"
+                                            AutoPostBack="True" required>
+                                        </asp:DropDownList>
                                     </div>
+
                                     <div class="p-1 col-auto">
                                         <asp:Label ID="lblPlaza" runat="server" Text="Selecciona Plaza*" ForeColor="Black" Font-Bold="true" Font-Size="Small"></asp:Label>
-                                        <asp:DropDownList ID="cboPlaza" class="form-select" CssClass="select2" placeholder="Plaza" runat="server" Style="width: 100%; position: relative" Font-Size="Small" OnSelectedIndexChanged="cboPlaza_SelectedIndexChanged" AutoPostBack="True" required></asp:DropDownList>
+                                        <asp:DropDownList ID="cboPlaza" CssClass="form-select select2"
+                                            placeholder="Plaza" runat="server" Style="width: 100%; position: relative"
+                                            Font-Size="Small" OnSelectedIndexChanged="cboPlaza_SelectedIndexChanged"
+                                            AutoPostBack="True" required>
+                                        </asp:DropDownList>
                                     </div>
+
                                     <div class="p-1 col-auto">
                                         <asp:Label ID="lblStore" runat="server" Text="Selecciona Tienda*" ForeColor="Black" Font-Bold="true" Font-Size="Small"></asp:Label>
-                                        <asp:DropDownList ID="cboStore" class="form-select" CssClass="select2" placeholder="Tienda" runat="server" Style="width: 100%; position: relative" Font-Size="Small" AutoPostBack="True" required></asp:DropDownList>
+                                        <asp:DropDownList ID="cboStore" CssClass="form-select select2"
+                                            placeholder="Tienda" runat="server" Style="width: 100%; position: relative"
+                                            Font-Size="Small" AutoPostBack="True" required>
+                                        </asp:DropDownList>
                                     </div>
                                 </ContentTemplate>
+                                <Triggers>
+                                    <asp:AsyncPostBackTrigger ControlID="cboZona" EventName="SelectedIndexChanged" />
+                                    <asp:AsyncPostBackTrigger ControlID="cboRegion" EventName="SelectedIndexChanged" />
+                                    <asp:AsyncPostBackTrigger ControlID="cboPlaza" EventName="SelectedIndexChanged" />
+                                    <asp:AsyncPostBackTrigger ControlID="cboStore" EventName="SelectedIndexChanged" />
+                                </Triggers>
                             </asp:UpdatePanel>
 
                             <div class="p-1 col-auto">
@@ -296,7 +295,7 @@
                                         <asp:BoundField DataField="SEGMENTO" HeaderText="SEGMENTO" SortExpression="SEGMENTO" HtmlEncode="false"></asp:BoundField>
                                         <asp:BoundField DataField="AT_RO" HeaderText="AT/RO" SortExpression="AT_RO" HtmlEncode="false"></asp:BoundField>
                                         <asp:BoundField DataField="LIDER" HeaderText="LIDER" SortExpression="LIDER" HtmlEncode="false"></asp:BoundField>
-                                        <asp:BoundField DataField="CLASIF" HeaderText="CLASIF" SortExpression="CLASIF" HtmlEncode="false"></asp:BoundField>
+                                        <asp:BoundField DataField="CLASIF" HeaderText="ENFOQUE" SortExpression="CLASIF" HtmlEncode="false"></asp:BoundField>
                                         <asp:BoundField DataField="DIRECCION" HeaderText="DIRECCION" SortExpression="DIRECCION" HtmlEncode="false"></asp:BoundField>
                                     </Columns>
                                 </asp:GridView>
