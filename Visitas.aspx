@@ -296,7 +296,15 @@
                                         <asp:BoundField DataField="AT_RO" HeaderText="AT/RO" SortExpression="AT_RO" HtmlEncode="false"></asp:BoundField>
                                         <asp:BoundField DataField="LIDER" HeaderText="LIDER" SortExpression="LIDER" HtmlEncode="false"></asp:BoundField>
                                         <asp:BoundField DataField="CLASIF" HeaderText="ENFOQUE" SortExpression="CLASIF" HtmlEncode="false"></asp:BoundField>
-                                        <asp:BoundField DataField="DIRECCION" HeaderText="DIRECCION" SortExpression="DIRECCION" HtmlEncode="false"></asp:BoundField>
+                                        <asp:TemplateField HeaderText="DIRECCION" SortExpression="DIRECCION">
+                                            <ItemTemplate>
+                                                <asp:HyperLink ID="lnkDireccion"
+                                                    runat="server"
+                                                    NavigateUrl='<%# "https://www.google.com/maps/search/?api=1&query=" + Eval("COORDENADAS") %>'
+                                                    Text='<%# Eval("DIRECCION") %>'
+                                                    Target="_blank" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
                                     </Columns>
                                 </asp:GridView>
                             </ContentTemplate>

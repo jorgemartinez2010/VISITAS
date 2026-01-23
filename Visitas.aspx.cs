@@ -395,12 +395,26 @@ namespace ENCUESTAS
             foreach (GridViewRow row in gv.Rows)
             {
                 DataRow dr = dt.NewRow();
-                for (int i = 0; i < row.Cells.Count; i++)
+
+                for (int i = 0; i < gv.Columns.Count; i++)
                 {
-                    var rawText = row.Cells[i].Text;
-                    var decodedText = HttpUtility.HtmlDecode(rawText).Trim();
-                    dr[i] = !string.IsNullOrWhiteSpace(decodedText) ? decodedText : "";
+                    string cellValue = string.Empty;
+                    
+                    if (gv.Columns[i] is TemplateField)
+                    {
+                        var link = row.FindControl("lnkDireccion") as HyperLink; 
+                        if (link != null)
+                        {
+                            cellValue = link.Text;
+                        }
+                    }
+                    else
+                    {
+                        var rawText = row.Cells[i].Text; cellValue = HttpUtility.HtmlDecode(rawText).Trim();
+                    }
+                    dr[i] = !string.IsNullOrWhiteSpace(cellValue) ? cellValue : "";
                 }
+
                 dt.Rows.Add(dr);
             }
             return dt;
