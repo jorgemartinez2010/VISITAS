@@ -151,7 +151,7 @@
                     <nav class="navbar superiorNav navbar-expand-lg navbar-light bg-conecta" style="max-height: 66px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                             <a href="https://exoconecta.com.mx">
-                                <img src="img/logo_conecta_amarillo_blanco.png" style="width: 160px;" />
+                                <img src="img/logo_conecta_amarillo_blanco.png" style="width: 160px;" alt="logo" />
                             </a>
                             <div>
                                 <div class="d-flex justify-content-between w-100">
@@ -159,7 +159,7 @@
                                         <li class="nav-item dropdown ml-auto">
                                             <a class="nav-link text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <asp:Label ID="lblUsuario" class="mr-2 d-none d-lg-inline text-gray-300 small" runat="server">Usuario </asp:Label>
-                                                <img src="img/undraw_profile.svg" class="img-profile rounded-circle" />
+                                                <img src="img/undraw_profile.svg" class="img-profile rounded-circle" alt="img profile" />
                                             </a>
                                             <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdown" style="position: absolute; inset: 0px auto auto 0px; margin: 0px; transform: translate(-50px, 55px);">
                                                 <li>
