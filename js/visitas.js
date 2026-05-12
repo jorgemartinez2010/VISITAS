@@ -18,7 +18,7 @@ function ConvertToImage(SaveTableImage) {
     const idTable = document.getElementById("gvTiendas")
 
     html2canvas(idTable).then(function (canvas) {
-        var base64 = canvas.toDataURL();
+        let base64 = canvas.toDataURL();
         $("[id*=hfImageData]").val(base64);
         __doPostBack(SaveTableImage.name, "");
     });
