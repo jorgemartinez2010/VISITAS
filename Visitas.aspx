@@ -157,7 +157,7 @@
                                 <div class="d-flex justify-content-between w-100">
                                     <ul class="navbar-nav ml-auto">
                                         <li class="nav-item dropdown ml-auto">
-                                            <a class="nav-link text-light" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <a class="nav-link text-light" href="#" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <asp:Label ID="lblUsuario" class="mr-2 d-none d-lg-inline text-gray-300 small" runat="server">Usuario </asp:Label>
                                                 <img src="img/undraw_profile.svg" class="img-profile rounded-circle" alt="img profile" />
                                             </a>
@@ -248,7 +248,7 @@
                                 <asp:RadioButton ID="rbOpcionNo" runat="server" GroupName="Opciones" Text="No" CssClass="p-1" ForeColor="Black" Font-Size="Medium" />
                             </div>
                         </div>
-                        <div class="row mt-3 mb-3" style="padding-left: 0.5rem">
+                        <div class="row mt-3 mb-3" style="padding-left: 0.5rem">F
                             <div class="col-auto">
                                 <asp:Button ID="BuscarTiendasCercanas" runat="server" UsUseSubmitBehavior="true" class="btn" Text="Seleccionar Tiendas Cercanas" OnClick="findNearbyStores_Click" Font-Size="Small" BackColor="#2D3B48" ForeColor="White" />
                                 <asp:Button ID="LimpiarFiltros" runat="server" UsUseSubmitBehavior="true" class="btn" Text="Limpiar filtros" Font-Size="Small" Visible="false" OnClick="LimpiarFiltros_Click" BackColor="#2D3B48" ForeColor="White" />
@@ -318,7 +318,7 @@
 
             </section>
 
-            <div id="MyPopup" class="modal fade" role="dialog">
+            <div id="MyPopup" class="modal fade">
                 <div class="modal-dialog">
                     <!-- Modal content-->
                     <div class="modal-content">

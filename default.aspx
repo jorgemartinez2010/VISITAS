@@ -38,7 +38,7 @@
 <body class="bg-conecta">
         <div class="container">
             <!-- Modal Popup -->
-            <div id="MyPopup" class="modal fade" role="dialog">
+            <div id="MyPopup" class="modal fade">
                 <div class="modal-dialog">
                     <!-- Modal content-->
                     <div class="modal-content">
@@ -75,10 +75,10 @@
                                             </div>
                                         
                                             <div class="form-group">
-                                                <asp:TextBox ID="txtUsuario" class="form-control form-control-user" CssClass="form-control" placeholder="Usuario" runat="server" required></asp:TextBox>
+                                                <asp:TextBox ID="txtUsuario" class="form-control form-control-user" CssClass="form-control" placeholder="Usuario" runat="server"></asp:TextBox>
                                             </div>
                                             <div class="form-group">
-                                                <asp:TextBox ID="txtPasswd" type="password" CssClass="form-control form-control-user" placeholder="Contraseña" runat="server" required></asp:TextBox>
+                                                <asp:TextBox ID="txtPasswd" type="password" CssClass="form-control form-control-user" placeholder="Contraseña" runat="server"></asp:TextBox>
                                             </div>
                                             <asp:Button ID="cmdAceptar" runat="server" class="btn btn-primary btn-user btn-block" type="submit" Text="Iniciar sesion" OnClick="cmdAceptar_Click" />
                                         </div>
