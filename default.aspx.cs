@@ -16,10 +16,17 @@ namespace ENCUESTAS
 {
     public partial class _default : System.Web.UI.Page
     {
+        private readonly string strConnection = Environment.GetEnvironmentVariable("DB_CONN_VISITAS");
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
+                if (string.IsNullOrEmpty(strConnection))
+                {
+                    throw new InvalidOperationException("No se encontró la cadena de conexión en la variable de entorno.");
+                }
+
                 try
                 {
                     if (Session["id_Usuario"] == null || Session["id_Usuario"].Equals(""))
@@ -71,7 +78,6 @@ namespace ENCUESTAS
 
         protected void cmdAceptar_Click(object sender, EventArgs e)
         {
-            string strConnection = System.Web.Configuration.WebConfigurationManager.ConnectionStrings["ENCConn"].ConnectionString;
             string strPassword = "";
             string strPasswd = "";
             string strPassword2 = "";

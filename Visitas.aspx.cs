@@ -1,23 +1,29 @@
-﻿using System;
-using System.Web;
-using System.Web.UI;
-using System.Data.SqlClient;
+﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Drawing;
+using DocumentFormat.OpenXml.VariantTypes;
+using System;
 using System.Data;
-using System.Web.UI.WebControls;
-using ClosedXML.Excel;
+using System.Data.SqlClient;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using DocumentFormat.OpenXml.VariantTypes;
-using System.Diagnostics;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 namespace ENCUESTAS
 {
     public partial class _Visitas : System.Web.UI.Page
     {
-        string strConnection = System.Web.Configuration.WebConfigurationManager.ConnectionStrings["ENCConn"].ConnectionString;
+        private readonly string strConnection = Environment.GetEnvironmentVariable("DB_CONN_VISITAS");
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
+                if (string.IsNullOrEmpty(strConnection))
+                {
+                    throw new InvalidOperationException("No se encontró la cadena de conexión en la variable de entorno.");
+                }
+
                 InicioSesion();
                 HeaderTable.Visible = false;
                 cboZona.Items.Insert(0, new ListItem(""));
@@ -61,7 +67,6 @@ namespace ENCUESTAS
             long lngid_Usuario = 0;
             string strNivel = "";
             string strUsuario = "";
-            string strConnection = System.Web.Configuration.WebConfigurationManager.ConnectionStrings["ENCConn"].ConnectionString;
 
             try
             {
@@ -423,10 +428,10 @@ namespace ENCUESTAS
                 for (int i = 0; i < gv.Columns.Count; i++)
                 {
                     string cellValue = string.Empty;
-                    
+
                     if (gv.Columns[i] is TemplateField)
                     {
-                        var link = row.FindControl("lnkDireccion") as HyperLink; 
+                        var link = row.FindControl("lnkDireccion") as HyperLink;
                         if (link != null)
                         {
                             cellValue = link.Text;
