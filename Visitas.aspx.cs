@@ -12,7 +12,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 namespace ENCUESTAS
 {
-    public partial class _Visitas : System.Web.UI.Page
+    public partial class Visitas : System.Web.UI.Page
     {
         private readonly string strConnection = Environment.GetEnvironmentVariable("DB_CONN_VISITAS");
         protected void Page_Load(object sender, EventArgs e)

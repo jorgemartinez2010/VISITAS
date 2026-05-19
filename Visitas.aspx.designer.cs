@@ -11,7 +11,7 @@ namespace ENCUESTAS
 {
 
 
-    public partial class _Visitas
+    public partial class Visitas
     {
 
         /// <summary>

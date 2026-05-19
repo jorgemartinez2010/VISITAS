@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Visitas.aspx.cs" Inherits="ENCUESTAS._Visitas" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Visitas.aspx.cs" Inherits="ENCUESTAS.Visitas" %>
 
 <!DOCTYPE html>
 
