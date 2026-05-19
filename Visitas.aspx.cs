@@ -357,13 +357,14 @@ namespace ENCUESTAS
                 }
             }
         }
+
         protected void exportToImage_Click(object sender, EventArgs e)
         {
             string formValue = Request.Form[hfImageData.UniqueID];
 
             if (string.IsNullOrEmpty(formValue) || !formValue.Contains(","))
             {
-                // Manejo seguro de error
+                // Mensaje estático, no refleja datos del usuario
                 Response.StatusCode = 400;
                 Response.Write("Datos inválidos");
                 Response.End();
@@ -378,7 +379,8 @@ namespace ENCUESTAS
 
                 Response.Clear();
                 Response.ContentType = "image/jpeg";
-                Response.AddHeader("Content-Disposition", $"attachment; filename=TIENDAS_CERCANAS_{DateTime.Now.ToString("yyyyMMdd")}_{DateTime.Now.ToString("HHmmss")}.jpg");
+                Response.AddHeader("Content-Disposition",
+                    $"attachment; filename=TIENDAS_CERCANAS_{DateTime.Now:yyyyMMdd}_{DateTime.Now:HHmmss}.jpg");
                 Response.Buffer = true;
                 Response.Cache.SetCacheability(HttpCacheability.NoCache);
                 Response.BinaryWrite(bytes);
@@ -386,13 +388,12 @@ namespace ENCUESTAS
             }
             catch (FormatException)
             {
-                // Si no es Base64 válido, no procesar
+                // Mensaje estático, sin reflejar datos del usuario
                 Response.StatusCode = 400;
                 Response.Write("Formato de imagen inválido");
                 Response.End();
             }
         }
-
         protected void exportToXlsx_Click(object sender, EventArgs e)
         {
             string csv = hfVisibleIds.Value;
