@@ -106,12 +106,7 @@ namespace ENCUESTAS
                     SQLConn.ConnectionString = strConnection;
                     SQLConn.Open();
 
-                    //Obtiene el Usuario
-                    strSQL = "Select Usuario.id, Usuario.Passwd, Usuario.Nombre + ' ' + Usuario.Apellido_P as Nombre, Usuario.Nivel, Usuario.Activo, Usuario.Usuario, Latitud, Longitud ";
-                    strSQL = strSQL + "From Usuario ";
-                    strSQL = strSQL + "Where Usuario.Usuario = '" + strUserID + "' ";
-                    strSQL = strSQL + "And Usuario.Nivel Not in ('PROVEEDOR') ";
-
+                    strSQL = string.Format(CultureInfo.InvariantCulture, "Select Usuario.id, Usuario.Passwd, Usuario.Nombre + ' ' + Usuario.Apellido_P as Nombre, Usuario.Nivel, Usuario.Activo, Usuario.Usuario, Latitud, Longitud From Usuario Where Usuario.Usuario = '{0}' And Usuario.Nivel Not in ('PROVEEDOR')", strUserID);
                     cmd = new SqlCommand(strSQL, SQLConn);
                     cmd.CommandType = System.Data.CommandType.Text;
                     dr = cmd.ExecuteReader();
