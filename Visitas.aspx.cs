@@ -354,16 +354,40 @@ namespace ENCUESTAS
         }
         protected void exportToImage_Click(object sender, EventArgs e)
         {
-            string base64 = Request.Form[hfImageData.UniqueID].Split(',')[1];
-            byte[] bytes = Convert.FromBase64String(base64);
-            Response.Clear();
-            Response.ContentType = "image/jpg";
-            Response.AddHeader("Content-Disposition", "attachment; filename=image.jpg");
-            Response.Buffer = true;
-            Response.Cache.SetCacheability(HttpCacheability.NoCache);
-            Response.BinaryWrite(bytes);
-            Response.End();
+            string formValue = Request.Form[hfImageData.UniqueID];
+
+            if (string.IsNullOrEmpty(formValue) || !formValue.Contains(","))
+            {
+                // Manejo seguro de error
+                Response.StatusCode = 400;
+                Response.Write("Datos inválidos");
+                Response.End();
+                return;
+            }
+
+            string base64 = formValue.Split(',')[1];
+            try
+            {
+                // Validar que la cadena sea Base64
+                byte[] bytes = Convert.FromBase64String(base64);
+
+                Response.Clear();
+                Response.ContentType = "image/jpeg";
+                Response.AddHeader("Content-Disposition", $"attachment; filename=TIENDAS_CERCANAS_{DateTime.Now.ToString("yyyyMMdd")}_{DateTime.Now.ToString("HHmmss")}.jpg");
+                Response.Buffer = true;
+                Response.Cache.SetCacheability(HttpCacheability.NoCache);
+                Response.BinaryWrite(bytes);
+                Response.End();
+            }
+            catch (FormatException)
+            {
+                // Si no es Base64 válido, no procesar
+                Response.StatusCode = 400;
+                Response.Write("Formato de imagen inválido");
+                Response.End();
+            }
         }
+
         protected void exportToXlsx_Click(object sender, EventArgs e)
         {
             string csv = hfVisibleIds.Value;
