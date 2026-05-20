@@ -68,11 +68,6 @@ namespace ENCUESTAS
             }
         }
 
-        protected void txtUsuario_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         protected void cmdExoconecta_Click(object sender, EventArgs e)
         {
             Response.Redirect("https://exoconecta.com.mx", false);
