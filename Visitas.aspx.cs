@@ -412,7 +412,7 @@ namespace ENCUESTAS
         /// </summary>
         /// <param name="gv"></param>
         /// <returns></returns>
-        protected DataTable gridViewToDataTable(GridView gv)
+        protected static DataTable gridViewToDataTable(GridView gv)
         {
             DataTable dt = new DataTable();
 
