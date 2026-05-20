@@ -238,11 +238,6 @@ a:not(.collapsed) > span.menu-arrow {
 
     #sidebar-container {
         display: none;
-    }
-
-
-
-    #sidebar-container {
         background-color: var(--bg-dark);
         z-index: 9999;
         position: absolute;
