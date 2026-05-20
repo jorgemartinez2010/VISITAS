@@ -15,6 +15,7 @@ namespace ENCUESTAS
     public partial class Visitas : System.Web.UI.Page
     {
         private readonly string strConnection = Environment.GetEnvironmentVariable("DB_CONN_VISITAS");
+        private const string AttributeValue = "value";
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -54,8 +55,8 @@ namespace ENCUESTAS
                     }
                 }
                 txtRangoEnKm.Attributes["step"] = "any";
-                rbOpcionSi.Attributes["value"] = "1";
-                rbOpcionNo.Attributes["value"] = "2";
+                rbOpcionSi.Attributes[AttributeValue] = "1";
+                rbOpcionNo.Attributes[AttributeValue] = "2";
             }
             else
             {
@@ -247,9 +248,9 @@ namespace ENCUESTAS
             string seleccion = "";
             //Lee el atributo value para ver que radioButton esta seleccionado
             if (rbOpcionSi.Checked)
-                seleccion = rbOpcionSi.Attributes["value"];
+                seleccion = rbOpcionSi.Attributes[AttributeValue];
             else if (rbOpcionNo.Checked)
-                seleccion = rbOpcionNo.Attributes["value"];
+                seleccion = rbOpcionNo.Attributes[AttributeValue];
 
             //Muestra el boton de limpiar filtros
             LimpiarFiltros.Visible = true;

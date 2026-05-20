@@ -248,7 +248,7 @@
                                 <asp:RadioButton ID="rbOpcionNo" runat="server" GroupName="Opciones" Text="No" CssClass="p-1" ForeColor="Black" Font-Size="Medium" />
                             </div>
                         </div>
-                        <div class="row mt-3 mb-3" style="padding-left: 0.5rem">F
+                        <div class="row mt-3 mb-3" style="padding-left: 0.5rem">
                             <div class="col-auto">
                                 <asp:Button ID="BuscarTiendasCercanas" runat="server" UsUseSubmitBehavior="true" class="btn" Text="Seleccionar Tiendas Cercanas" OnClick="findNearbyStores_Click" Font-Size="Small" BackColor="#2D3B48" ForeColor="White" />
                                 <asp:Button ID="LimpiarFiltros" runat="server" UsUseSubmitBehavior="true" class="btn" Text="Limpiar filtros" Font-Size="Small" Visible="false" OnClick="LimpiarFiltros_Click" BackColor="#2D3B48" ForeColor="White" />
