@@ -64,21 +64,19 @@ namespace ENCUESTAS
         }
         protected void InicioSesion()
         {
-            long lngid_Usuario = 0;
             string strNivel = "";
             string strUsuario = "";
-
+            var Id_Usuario_Session = Session["id_Usuario"];
             try
             {
 
-                if (Session["id_Usuario"] == null || Session["id_Usuario"].Equals(""))
+                if (Id_Usuario_Session == null || Id_Usuario_Session.Equals(""))
                 {
 
                     Response.Redirect("errorsesion.aspx", false);
                 }
                 else
                 {
-                    lngid_Usuario = long.Parse(Session["id_Usuario"].ToString());
                     strNivel = Session["Nivel_Usuario"].ToString();
                     strUsuario = Session["Nombre_Usuario"].ToString();
 

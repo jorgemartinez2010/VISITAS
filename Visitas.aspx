@@ -216,7 +216,7 @@
                                             Font-Size="Small" OnSelectedIndexChanged="cboPlaza_SelectedIndexChanged"
                                             AutoPostBack="True" required>
                                         </asp:DropDownList>
-                                    </div>
+                                    </div>  
 
                                     <div class="p-1 col-auto">
                                         <asp:Label ID="lblStore" runat="server" Text="Selecciona Tienda*" ForeColor="Black" Font-Bold="true" Font-Size="Small"></asp:Label>
