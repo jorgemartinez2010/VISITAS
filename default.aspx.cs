@@ -45,7 +45,7 @@ namespace ENCUESTAS
             }
         }
 
-        public string Desencriptar(string Input)
+        public static string Desencriptar(string Input)
         {
             try
             {
@@ -53,11 +53,12 @@ namespace ENCUESTAS
                 byte[] EncryptionKey = Convert.FromBase64String("rpaSPvIvVLlrcmtzPU9/c67Gkj7yL1S5");
                 byte[] buffer = Convert.FromBase64String(Input);
 
-                TripleDESCryptoServiceProvider des = new TripleDESCryptoServiceProvider();
-                des.Key = EncryptionKey;
-                des.IV = IV;
-                return Encoding.UTF8.GetString(des.CreateDecryptor().TransformFinalBlock(buffer, 0, buffer.Length));
-
+                using (Aes aes = Aes.Create())
+                {
+                    aes.Key = EncryptionKey;
+                    aes.IV = IV;
+                    return Encoding.UTF8.GetString(aes.CreateDecryptor().TransformFinalBlock(buffer, 0, buffer.Length));
+                }
             }
             catch (Exception ex)
             {
