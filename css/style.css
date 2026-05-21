@@ -71,7 +71,6 @@ body {
 }
 
 .btn-outline-success {
-    /* background-color: var(--bg-success) !important;*/
     border-color: var(--bg-success) !important;
 }
 
@@ -91,7 +90,6 @@ body {
         border-color: var(--bg-success) !important
     }
 
-/*.table-responsive{overflow-x: auto -23px;-webkit-overflow-scrolling:touch; width: 25%;}*/
 
 #sidebar-container {
     display: block;
@@ -102,13 +100,6 @@ body {
     color: white;
 }
 
-
-/*.link-menu:hover {
-        background-color: white;
-        color: black !important;
-        border-top-right-radius: 10px;
-        border-bottom-right-radius: 10px;
-    }*/
 
 #sidebar-container .menu .nav-link:hover {
     background-color: white;
@@ -256,9 +247,6 @@ a:not(.collapsed) > span.menu-arrow {
     font-weight: normal;
     font-style: normal;
 }
-
-
-/*//////////////////////////////////////////////////////*/
 
 #sidebar {
     min-width: 160px;
