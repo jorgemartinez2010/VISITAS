@@ -80,7 +80,7 @@
                                             <div class="form-group">
                                                 <asp:TextBox ID="txtPasswd" type="password" CssClass="form-control form-control-user" placeholder="Contraseña" runat="server"></asp:TextBox>
                                             </div>
-                                            <asp:Button ID="cmdAceptar" runat="server" class="btn btn-primary btn-user btn-block" type="submit" Text="Iniciar sesion" OnClick="cmdAceptar_Click" />
+                                            <asp:Button ID="cmdAceptar" runat="server" class="btn btn-primary btn-user btn-block" type="submit" Text="Iniciar sesion" OnClick="CmdAceptar_Click" />
                                         </div>
                                     </div>
                                 </div>

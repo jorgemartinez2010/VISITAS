@@ -1,16 +1,18 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.Office.Word;
+using MimeKit;
+using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
+using System.Management;
+using System.Security.Cryptography;
+using System.Text;
 using System.Web;
+using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Data.SqlClient;
-using System.Text;
-using System.Security.Cryptography;
-using System.Management;
-using System.Globalization;
-using System.Web.Services;
-using MimeKit;
 
 namespace ENCUESTAS
 {
@@ -73,128 +75,230 @@ namespace ENCUESTAS
             Response.Redirect("https://exoconecta.com.mx", false);
         }
 
-        protected void cmdAceptar_Click(object sender, EventArgs e)
+        //protected void cmdAceptar_Click(object sender, EventArgs e)
+        //{
+        //    string strPassword = "";
+        //    string strPasswd = "";
+        //    string strPassword2 = "";
+        //    string strUserID = "";
+        //    string strNombre = "";
+        //    string strNivel = "";
+        //    string strSQL = "";
+        //    long lngid_usuario = 0;
+        //    bool bFound = false;
+        //    string strUsuario = "";
+        //    long lngActivo = 0;
+        //    int wReturn = 0;
+
+        //    SqlConnection SQLConn;
+        //    SqlCommand cmd;
+        //    SqlDataReader dr;
+
+        //    try
+        //    {
+        //        if (!txtUsuario.Text.Trim().Equals("") && !txtPasswd.Text.Trim().Equals(""))
+        //        {
+        //            strUserID = txtUsuario.Text.Trim();
+        //            strPassword = txtPasswd.Text.Trim();
+
+        //            SQLConn = new SqlConnection();
+        //            SQLConn.ConnectionString = strConnection;
+        //            SQLConn.Open();
+
+        //            strSQL = string.Format(CultureInfo.InvariantCulture, "Select Usuario.id, Usuario.Passwd, Usuario.Nombre + ' ' + Usuario.Apellido_P as Nombre, Usuario.Nivel, Usuario.Activo, Usuario.Usuario, Latitud, Longitud From Usuario Where Usuario.Usuario = '{0}' And Usuario.Nivel Not in ('PROVEEDOR')", strUserID);
+        //            cmd = new SqlCommand(strSQL, SQLConn);
+        //            cmd.CommandType = System.Data.CommandType.Text;
+        //            dr = cmd.ExecuteReader();
+
+        //            if (dr.HasRows)
+        //            {
+        //                while (dr.Read())
+        //                {
+        //                    bFound = true;
+        //                    lngid_usuario = dr.GetInt32(0);
+        //                    strPasswd = dr.GetString(1);
+        //                    strNombre = dr.GetString(2);
+        //                    strNivel = dr.GetString(3);
+        //                    lngActivo = dr.GetInt32(4);
+        //                    strUsuario = dr.GetString(5);
+
+        //                    strNivel = strNivel.ToUpper();
+        //                }
+        //                if (lngActivo == 0)
+        //                {
+        //                    Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('El Usuario No se encuentra activo');</script>");
+        //                }
+        //            }
+        //            else
+        //            {
+        //                Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('El Usuario No se encuentra registrado');</script>");
+        //            }
+        //            dr.Close();
+        //            SQLConn.Close();
+
+        //            if (bFound)
+        //            {
+        //                strPassword2 = Desencriptar(strPasswd);
+        //            }
+
+        //            bFound = false;
+        //            if (strPassword.Equals(strPassword2))
+        //            {
+        //                bFound = true;
+
+        //                SQLConn = new SqlConnection();
+        //                SQLConn.ConnectionString = strConnection;
+        //                SQLConn.Open();
+
+        //                cmd = new SqlCommand(strSQL, SQLConn);
+        //                cmd.CommandType = System.Data.CommandType.Text;
+        //                wReturn = cmd.ExecuteNonQuery();
+
+        //                SQLConn.Close();
+
+        //                Session["id_Usuario"] = lngid_usuario.ToString();
+        //                Session["Nombre_Usuario"] = strNombre;
+        //                Session["Nivel_Usuario"] = strNivel;
+        //                Session["Usuario"] = strUsuario;
+
+        //                //Inicializo las variables de sesión para búsquedas
+        //                Session["Filtro_Buscar"] = "";
+        //                Session["Filtro_BuscarPor"] = "";
+        //                Session["Filtro_FechaIni"] = "";
+        //                Session["Filtro_FechaFin"] = "";
+
+        //                Session["FILTRO_TIPO_ENCUESTA"] = "";
+        //                Session["FILTRO_FECHA_INICIO"] = "";
+        //                Session["FILTRO_FECHA_TERMINO"] = "";
+        //                Session["FILTRO_BUSCARPOR1"] = "";
+        //                Session["FILTRO_BUSCAR1"] = "";
+        //                Session["FILTRO_BUSCARPOR2"] = "";
+        //                Session["FILTRO_BUSCAR2"] = "";
+        //                Session["FILTRO_PERFIL"] = "";
+        //                Session["FILTRO_NIVEL"] = "";
+        //                Session["FILTRO_CRPLAZA"] = "";
+        //                Session["PD"] = "";
+        //                Session["id"] = "";
+
+        //                Response.Redirect("Visitas.aspx", false);
+        //            }
+        //            else
+        //            {
+        //                txtPasswd.Text = "";
+        //                Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('El Password es Incorrecto, favor de verificar');</script>");
+        //            }
+        //        }
+        //        else
+        //        {
+        //            Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('Favor de proporcionar un usuario y contraseña');</script>");
+        //        }
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('Error:" + ex.Message + "');</script>");
+        //    }
+        //}
+        protected void CmdAceptar_Click(object sender, EventArgs e)
         {
-            string strPassword = "";
+            string strUserID = txtUsuario.Text.Trim();
+            string strPassword = txtPasswd.Text.Trim();
+            const string ValueScripts = "Scripts";
+
+            if (strUserID.Equals("") && strPassword.Equals(""))
+            {
+                Page.ClientScript.RegisterStartupScript(this.GetType(), ValueScripts, "<script>alert('Favor de proporcionar un usuario y contraseña');</script>");
+            }
+
             string strPasswd = "";
             string strPassword2 = "";
-            string strUserID = "";
             string strNombre = "";
             string strNivel = "";
-            string strSQL = "";
             long lngid_usuario = 0;
             bool bFound = false;
             string strUsuario = "";
             long lngActivo = 0;
-            int wReturn = 0;
 
-            SqlConnection SQLConn;
-            SqlCommand cmd;
-            SqlDataReader dr;
-
-            try
+            using (SqlConnection connection = new SqlConnection(strConnection))
             {
-                if (!txtUsuario.Text.Trim().Equals("") && !txtPasswd.Text.Trim().Equals(""))
+                using (SqlCommand cmd = new SqlCommand("Select Usuario.id, Usuario.Passwd, Usuario.Nombre + ' ' + Usuario.Apellido_P as Nombre, Usuario.Nivel, Usuario.Activo, Usuario.Usuario, Latitud, Longitud From Usuario Where Usuario.Usuario = @Usuario And Usuario.Nivel Not in ('PROVEEDOR')", connection))
                 {
-                    strUserID = txtUsuario.Text.Trim();
-                    strPassword = txtPasswd.Text.Trim();
-
-                    SQLConn = new SqlConnection();
-                    SQLConn.ConnectionString = strConnection;
-                    SQLConn.Open();
-
-                    strSQL = string.Format(CultureInfo.InvariantCulture, "Select Usuario.id, Usuario.Passwd, Usuario.Nombre + ' ' + Usuario.Apellido_P as Nombre, Usuario.Nivel, Usuario.Activo, Usuario.Usuario, Latitud, Longitud From Usuario Where Usuario.Usuario = '{0}' And Usuario.Nivel Not in ('PROVEEDOR')", strUserID);
-                    cmd = new SqlCommand(strSQL, SQLConn);
-                    cmd.CommandType = System.Data.CommandType.Text;
-                    dr = cmd.ExecuteReader();
-
-                    if (dr.HasRows)
+                    cmd.CommandType = CommandType.Text;
+                    cmd.Parameters.AddWithValue("@Usuario", txtUsuario.Text.Trim());
+                    try
                     {
-                        while (dr.Read())
+                        connection.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            bFound = true;
-                            lngid_usuario = dr.GetInt32(0);
-                            strPasswd = dr.GetString(1);
-                            strNombre = dr.GetString(2);
-                            strNivel = dr.GetString(3);
-                            lngActivo = dr.GetInt32(4);
-                            strUsuario = dr.GetString(5);
+                            if (reader.HasRows)
+                            {
+                                while (reader.Read())
+                                {
+                                    bFound = true;
+                                    lngid_usuario = reader.GetInt32(0);
+                                    strPasswd = reader.GetString(1);
+                                    strNombre = reader.GetString(2);
+                                    strNivel = reader.GetString(3);
+                                    lngActivo = reader.GetInt32(4);
+                                    strUsuario = reader.GetString(5);
 
-                            strNivel = strNivel.ToUpper();
+                                    strNivel = strNivel.ToUpper();
+                                }
+                                if (lngActivo == 0)
+                                {
+                                    Page.ClientScript.RegisterStartupScript(this.GetType(), ValueScripts, "<script>alert('El Usuario No se encuentra activo');</script>");
+                                }
+                            }
+                            else
+                            {
+                                Page.ClientScript.RegisterStartupScript(this.GetType(), ValueScripts, "<script>alert('El Usuario No se encuentra registrado');</script>");
+                            }
                         }
-                        if (lngActivo == 0)
-                        {
-                            Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('El Usuario No se encuentra activo');</script>");
-                        }
                     }
-                    else
+                    catch (Exception ex)
                     {
-                        Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('El Usuario No se encuentra registrado');</script>");
-                    }
-                    dr.Close();
-                    SQLConn.Close();
-
-                    if (bFound)
-                    {
-                        strPassword2 = Desencriptar(strPasswd);
-                    }
-
-                    bFound = false;
-                    if (strPassword.Equals(strPassword2))
-                    {
-                        bFound = true;
-
-                        SQLConn = new SqlConnection();
-                        SQLConn.ConnectionString = strConnection;
-                        SQLConn.Open();
-
-                        cmd = new SqlCommand(strSQL, SQLConn);
-                        cmd.CommandType = System.Data.CommandType.Text;
-                        wReturn = cmd.ExecuteNonQuery();
-
-                        SQLConn.Close();
-
-                        Session["id_Usuario"] = lngid_usuario.ToString();
-                        Session["Nombre_Usuario"] = strNombre;
-                        Session["Nivel_Usuario"] = strNivel;
-                        Session["Usuario"] = strUsuario;
-
-                        //Inicializo las variables de sesión para búsquedas
-                        Session["Filtro_Buscar"] = "";
-                        Session["Filtro_BuscarPor"] = "";
-                        Session["Filtro_FechaIni"] = "";
-                        Session["Filtro_FechaFin"] = "";
-
-                        Session["FILTRO_TIPO_ENCUESTA"] = "";
-                        Session["FILTRO_FECHA_INICIO"] = "";
-                        Session["FILTRO_FECHA_TERMINO"] = "";
-                        Session["FILTRO_BUSCARPOR1"] = "";
-                        Session["FILTRO_BUSCAR1"] = "";
-                        Session["FILTRO_BUSCARPOR2"] = "";
-                        Session["FILTRO_BUSCAR2"] = "";
-                        Session["FILTRO_PERFIL"] = "";
-                        Session["FILTRO_NIVEL"] = "";
-                        Session["FILTRO_CRPLAZA"] = "";
-                        Session["PD"] = "";
-                        Session["id"] = "";
-
-                        Response.Redirect("Visitas.aspx", false);
-                    }
-                    else
-                    {
-                        txtPasswd.Text = "";
-                        Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('El Password es Incorrecto, favor de verificar');</script>");
+                        Console.WriteLine(ex);
                     }
                 }
-                else
-                {
-                    Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('Favor de proporcionar un usuario y contraseña');</script>");
-                }
-
             }
-            catch (Exception ex)
+            if (bFound)
             {
-                Page.ClientScript.RegisterStartupScript(this.GetType(), "Scripts", "<script>alert('Error:" + ex.Message + "');</script>");
+                strPassword2 = Desencriptar(strPasswd);
+            }
+
+            if (strPassword.Equals(strPassword2))
+            {
+
+                Session["id_Usuario"] = lngid_usuario.ToString();
+                Session["Nombre_Usuario"] = strNombre;
+                Session["Nivel_Usuario"] = strNivel;
+                Session["Usuario"] = strUsuario;
+
+                //Inicializo las variables de sesión para búsquedas
+                Session["Filtro_Buscar"] = "";
+                Session["Filtro_BuscarPor"] = "";
+                Session["Filtro_FechaIni"] = "";
+                Session["Filtro_FechaFin"] = "";
+
+                Session["FILTRO_TIPO_ENCUESTA"] = "";
+                Session["FILTRO_FECHA_INICIO"] = "";
+                Session["FILTRO_FECHA_TERMINO"] = "";
+                Session["FILTRO_BUSCARPOR1"] = "";
+                Session["FILTRO_BUSCAR1"] = "";
+                Session["FILTRO_BUSCARPOR2"] = "";
+                Session["FILTRO_BUSCAR2"] = "";
+                Session["FILTRO_PERFIL"] = "";
+                Session["FILTRO_NIVEL"] = "";
+                Session["FILTRO_CRPLAZA"] = "";
+                Session["PD"] = "";
+                Session["id"] = "";
+
+                Response.Redirect("Visitas.aspx", false);
+            }
+            else
+            {
+                txtPasswd.Text = "";
+                Page.ClientScript.RegisterStartupScript(this.GetType(), ValueScripts, "<script>alert('El Password es Incorrecto, favor de verificar');</script>");
             }
         }
     }
