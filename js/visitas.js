@@ -102,7 +102,7 @@ function reactivarValidacionSelect() {
             selection.classList.add('is-invalid');
 
             // Mostrar mensaje si no existe
-            if (!select2Container.nextElementSibling || !select2Container.nextElementSibling.classList.contains('field-error')) {
+            if (!select2Container?.classList.contains('field-error')) {
                 const errorSpan = document.createElement('span');
                 errorSpan.className = 'field-error text-danger';
                 errorSpan.textContent = 'Este campo es requerido';
@@ -117,7 +117,7 @@ function reactivarValidacionSelect() {
             selection.classList.remove('is-invalid');
 
             const errorSpan = select2Container.nextElementSibling;
-            if (errorSpan && errorSpan.classList.contains('field-error')) {
+            if (errorSpan?.classList.contains('field-error')) {
                 errorSpan.remove();
             }
         });
