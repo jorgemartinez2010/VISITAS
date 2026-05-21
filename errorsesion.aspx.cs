@@ -13,21 +13,6 @@ namespace ENCUESTAS
 {
     public partial class errorsesion : System.Web.UI.Page
     {
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (!IsPostBack)
-            {
-                try
-                {
-
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
-            }
-        }
-
         protected void cmdAceptar_Click(object sender, EventArgs e)
         {
             Session["id_Usuario"] = "";

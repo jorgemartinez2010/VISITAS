@@ -4,9 +4,9 @@
 
 	let fullHeight = function () {
 
-		$('.js-fullheight').css('height', $(window).height());
-		$(window).resize(function(){
-			$('.js-fullheight').css('height', $(window).height());
+		$('.js-fullheight').css('height', $(globalThis).height());
+		$(globalThis).resize(function(){
+			$('.js-fullheight').css('height', $(globalThis).height());
 		});
 
 	};
