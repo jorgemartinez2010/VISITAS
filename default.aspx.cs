@@ -16,37 +16,9 @@ using System.Web.UI.WebControls;
 
 namespace ENCUESTAS
 {
-    public partial class _default : System.Web.UI.Page
+    public partial class Default : System.Web.UI.Page
     {
         private readonly string strConnection = Environment.GetEnvironmentVariable("DB_CONN_VISITAS");
-
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (!IsPostBack)
-            {
-                if (string.IsNullOrEmpty(strConnection))
-                {
-                    throw new InvalidOperationException("No se encontró la cadena de conexión en la variable de entorno.");
-                }
-
-                try
-                {
-                    if (Session["id_Usuario"] == null || Session["id_Usuario"].Equals(""))
-                    {
-
-                    }
-                    else
-                    {
-                        Response.Redirect("Visitas.aspx", false);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
-            }
-        }
-
 
         public static string Desencriptar(string Input)
         {
@@ -94,6 +66,11 @@ namespace ENCUESTAS
             bool bFound = false;
             string strUsuario = "";
             long lngActivo = 0;
+
+            if (string.IsNullOrEmpty(strConnection))
+            {
+                throw new InvalidOperationException("No se encontró la cadena de conexión en la variable de entorno.");
+            }
 
             using (SqlConnection connection = new SqlConnection(strConnection))
             {
