@@ -9,15 +9,19 @@
     <title>PIC - Login</title>
     <link rel="shortcut icon" href="img/conecta_logo_corto.png"/>
     <meta name="Development" content="AchtoSoftware"/>
-    <link href="css/bootstrap.min.css" rel="stylesheet"/>   
-    
+<%--    <link href="css/bootstrap.min.css" rel="stylesheet"/>   --%>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" 
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" 
+        crossorigin="anonymous" />
     <!--font-start-->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet"/>
     <!--font-end-->
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous"/>    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" 
+        integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD" crossorigin="anonymous"/> 
+    
     <link rel="stylesheet" href="css/style.css"/>
     <script type="text/javascript" src="js/script.js"></script>
 
@@ -91,72 +95,5 @@
                 </div>
             </form>
         </div>
-
-    <script>
-
-        //function obtenerUbicacion() {
-
-        //    if (navigator.geolocation) {
-        //        navigator.geolocation.getCurrentPosition(function (position) {
-        //            const latitude = position.coords.latitude;
-        //            const longitude = position.coords.longitude;
-        //            console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
-
-        //            enviarUbicacionAlServidor(latitude, longitude);
-        //        });
-        //    } else {
-        //        console.log("Geolocation is not supported by this browser.");
-        //    }
-        //}
-
-        function obtenerUbicacion() {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(function (position) {
-                    const latitude = position.coords.latitude;
-                    const longitude = position.coords.longitude;
-
-                    //window.alert(`Latitude: ${latitude}, Longitude: ${longitude}`);
-                    console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
-
-                    enviarUbicacionAlServidor(latitude, longitude);
-                }, function (error) {
-                    console.log("Error al obtener la ubicación: " + error.message);
-                }, {
-                    enableHighAccuracy: true,
-                    timeout: 5000
-                });
-            } else {
-                console.log("Geolocation is not supported by this browser.");
-            }
-        }
-
-        function enviarUbicacionAlServidor(lat, lon) {
-
-            var data = [];
-            data.push({ Latitud: lat, Longitud: lon });
-
-            var jsonData = JSON.stringify(data);
-            console.log(jsonData);
-
-            //window.alert('latitud: ' + jsonData);
-
-            $.ajax({
-                url: 'default.aspx/SendData',
-                method: 'post',
-                contentType: 'application/json',
-                data: '{ "data": ' + jsonData + ' }',
-                success: function () {
-                    console.error("La geolocalización se ha enviado con éxito");
-                },
-                error: function (error) {
-                    alert('Error al enviar la eolocalización: ' + error);
-                    console.error(error);
-                }
-            });
-        }
-
-        obtenerUbicacion();
-    </script>
-
 </body>
 </html>

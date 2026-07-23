@@ -5,6 +5,7 @@
 	let fullHeight = function () {
 
 		$('.js-fullheight').css('height', $(globalThis).height());
+
 		$(globalThis).resize(function(){
 			$('.js-fullheight').css('height', $(globalThis).height());
 		});

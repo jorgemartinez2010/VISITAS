@@ -15,7 +15,9 @@ namespace ENCUESTAS
     public partial class Visitas : System.Web.UI.Page
     {
         private readonly string strConnection = Environment.GetEnvironmentVariable("DB_CONN_VISITAS");
+
         private const string AttributeValue = "value";
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -378,8 +380,7 @@ namespace ENCUESTAS
 
                 Response.Clear();
                 Response.ContentType = "image/jpeg";
-                Response.AddHeader("Content-Disposition",
-                    $"attachment; filename=TIENDAS_CERCANAS_{DateTime.Now:yyyyMMdd}_{DateTime.Now:HHmmss}.jpg");
+                Response.AddHeader("Content-Disposition", $"attachment; filename=TIENDAS_CERCANAS_{DateTime.Now.ToString("yyyyMMdd")}_{DateTime.Now.ToString("HHmmss")}.jpg");
                 Response.Buffer = true;
                 Response.Cache.SetCacheability(HttpCacheability.NoCache);
                 Response.BinaryWrite(bytes);

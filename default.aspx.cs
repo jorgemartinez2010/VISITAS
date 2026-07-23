@@ -21,7 +21,7 @@ namespace ENCUESTAS
         private readonly string strConnection = Environment.GetEnvironmentVariable("DB_CONN_VISITAS");
 
         public static string Desencriptar(string Input)
-        {
+        {   
             try
             {
                 byte[] IV = ASCIIEncoding.ASCII.GetBytes("qualityi");
@@ -51,13 +51,6 @@ namespace ENCUESTAS
         {
             string strUserID = txtUsuario.Text.Trim();
             string strPassword = txtPasswd.Text.Trim();
-            const string ValueScripts = "Scripts";
-
-            if (strUserID.Equals("") && strPassword.Equals(""))
-            {
-                Page.ClientScript.RegisterStartupScript(this.GetType(), ValueScripts, "<script>alert('Favor de proporcionar un usuario y contraseña');</script>");
-            }
-
             string strPasswd = "";
             string strPassword2 = "";
             string strNombre = "";
@@ -67,6 +60,13 @@ namespace ENCUESTAS
             string strUsuario = "";
             long lngActivo = 0;
 
+            const string ValueScripts = "Scripts";
+
+            if (strUserID.Equals("") && strPassword.Equals(""))
+            {
+                Page.ClientScript.RegisterStartupScript(this.GetType(), ValueScripts, "<script>alert('Favor de proporcionar un usuario y contraseña');</script>");
+            }
+
             if (string.IsNullOrEmpty(strConnection))
             {
                 throw new InvalidOperationException("No se encontró la cadena de conexión en la variable de entorno.");
@@ -74,7 +74,9 @@ namespace ENCUESTAS
 
             using (SqlConnection connection = new SqlConnection(strConnection))
             {
-                using (SqlCommand cmd = new SqlCommand("Select Usuario.id, Usuario.Passwd, Usuario.Nombre + ' ' + Usuario.Apellido_P as Nombre, Usuario.Nivel, Usuario.Activo, Usuario.Usuario, Latitud, Longitud From Usuario Where Usuario.Usuario = @Usuario And Usuario.Nivel Not in ('PROVEEDOR')", connection))
+                using (SqlCommand cmd = new SqlCommand("Select Usuario.id, Usuario.Passwd, Usuario.Nombre + ' ' + Usuario.Apellido_P as Nombre, " +
+                    "Usuario.Nivel, Usuario.Activo, Usuario.Usuario, Latitud, Longitud From Usuario " +
+                    "Where Usuario.Usuario = @Usuario And Usuario.Nivel Not in ('PROVEEDOR')", connection))
                 {
                     cmd.CommandType = CommandType.Text;
                     cmd.Parameters.AddWithValue("@Usuario", txtUsuario.Text.Trim());
